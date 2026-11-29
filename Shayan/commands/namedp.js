@@ -5,7 +5,7 @@ module.exports.config = {
   credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
   description: "Make a stylish profile picture (DP) with your name: neon, gold, fire, love, dark, rainbow, islamic",
   commandCategory: "image",
-  usages: "[name] | [style] | [small line] | photo  — or: styles",
+  usages: "[name] | [style] | [small line] | photo | plain  — or: styles",
   cooldowns: 10,
   aliases: ["logo", "dpname", "namepic"]
 };
@@ -23,6 +23,71 @@ const STYLES = {
 };
 const NAMES = Object.keys(STYLES);
 const SIZE = 1080;
+
+// Kinds of DP people can ask for: "#namedp boy | Shayan", "#namedp sad", "#namedp couple Ali and Uzma"...
+// looks = which text styles (above) suit that kind; people = which photos are allowed (see backgroundPhoto)
+const KINDS = {
+  boy:    { label: "👦 Boy",    looks: ["dark", "neon", "fire", "gold"],    people: "faceless", queries: ["man silhouette sunset", "boy silhouette", "man alone silhouette", "man silhouette night city", "man silhouette mountain"] },
+  girl:   { label: "👧 Girl",   looks: ["love", "rainbow", "neon", "gold"], people: "faceless", queries: ["girl silhouette sunset", "woman silhouette", "girl silhouette", "woman silhouette beach", "girl silhouette flowers"] },
+  couple: { label: "💑 Couple", looks: ["love", "gold"],                    people: "faceless", queries: ["couple silhouette sunset", "couple silhouette beach", "holding hands sunset", "couple silhouette night"] },
+  sad:    { label: "😢 Sad",    looks: ["dark"],                            people: "faceless-or-none",     queries: ["rain window", "lonely road fog", "rain drops glass", "alone silhouette sunset", "rainy night street"] },
+  // the 7 design styles can be asked for directly too
+  neon:    { looks: ["neon"],    people: "none", queries: ["neon city night", "neon lights", "cyberpunk city"] },
+  gold:    { looks: ["gold"],    people: "none", queries: ["gold luxury", "golden bokeh", "gold texture"] },
+  fire:    { looks: ["fire"],    people: "none", queries: ["fire flames", "bonfire night", "fire sparks"] },
+  love:    { looks: ["love"],    people: "none", queries: ["red roses", "pink flowers", "heart bokeh"] },
+  dark:    { looks: ["dark"],    people: "none", queries: ["dark forest fog", "moody night sky", "dark clouds"] },
+  rainbow: { looks: ["rainbow"], people: "none", queries: ["colorful sky", "rainbow sky", "colorful bokeh"] },
+  islamic: { looks: ["islamic"], people: "none", queries: ["mosque night", "mosque architecture", "crescent moon night"] }
+};
+for (const k of NAMES) KINDS[k].label = STYLES[k];
+// extra words people may use
+const KIND_WORDS = { boys: "boy", larka: "boy", ladka: "boy", munda: "boy", male: "boy", girls: "girl", larki: "girl", ladki: "girl", kuri: "girl", female: "girl", couples: "couple", jori: "couple", jodi: "couple", udaas: "sad", udas: "sad", dukhi: "sad", sadness: "sad", pyar: "love", pyaar: "love", ishq: "love", romantic: "love" };
+const kindOf = (w) => { w = String(w || "").toLowerCase(); return KINDS[w] ? w : (KIND_WORDS[w] || null); };
+
+// Background photos from Pixabay (free to use, no credit needed). safesearch is on.
+// Key: config.json "namedp": { "PIXABAY_KEY" } or the PIXABAY_API_KEY secret on GitHub.
+// Never put a stranger's recognisable face on someone's DP (it would look like it is them):
+//  - "none":     no pictures tagged with people at all
+//  - "faceless": only silhouettes / back views / hands, nothing tagged portrait, face, model...
+const PEOPLE = /\b(woman|women|girl|girls|man|men|boy|boys|person|people|model|portrait|face|lady|ladies|couple|child|children|kid|kids|human|bride|groom|female|male|selfie|beauty|fashion|body|hand|hands)\b/i;
+const FACELESS = /silhouette|back view|backlight|shadow|from behind|rear view|holding hands/i;
+const NOT_OK = /portrait|face|smile|smiling|model|beauty|selfie|eyes|lips|makeup|bride|nude|bikini|sexy|lingerie|naked|erotic|cleavage|child|children|kid|kids|baby|little girl|little boy|toddler|infant|childhood|daughter/i;
+// a "boy" DP shouldn't show a couple or a woman, a "girl" DP not a man or a couple
+const WRONG_FOR = {
+  boy: /\b(woman|women|girl|girls|lady|female|couple|kiss|kissing|romance|romantic|wedding|love)\b/i,
+  girl: /\b(man|men|boy|boys|male|couple|kiss|kissing|romance|romantic|wedding)\b/i
+};
+const allowed = (kind, tags) => {
+  if (WRONG_FOR[kind] && WRONG_FOR[kind].test(tags)) return false;
+  const mode = KINDS[kind].people, faceless = FACELESS.test(tags) && !NOT_OK.test(tags);
+  return mode == "faceless" ? faceless : mode == "faceless-or-none" ? faceless || !PEOPLE.test(tags) : !PEOPLE.test(tags);
+};
+
+const found = new Map();   // search -> { at, hits } (kept 1 hour, so Pixabay isn't asked every time)
+async function backgroundPhoto(kind) {
+  const key = process.env.PIXABAY_API_KEY || ((global.config || {}).namedp || {}).PIXABAY_KEY;
+  if (!key) return null;
+  const axios = require("axios");
+  const qs = KINDS[kind].queries;
+  const q = qs[Math.floor(Math.random() * qs.length)];
+  try {
+    let c = found.get(q);
+    if (!c || Date.now() - c.at > 60 * 60 * 1000) {
+      const res = await axios.get("https://pixabay.com/api/", { params: { key, q, image_type: "photo", safesearch: true, per_page: 100, min_width: 1080, min_height: 1080 }, timeout: 20000 });
+      c = { at: Date.now(), hits: ((res.data && res.data.hits) || []).filter(h => allowed(kind, h.tags || "")) };
+      found.set(q, c);
+    }
+    if (!c.hits.length) return null;
+    // Pixabay lists the most liked photos first: pick from the best ones
+    const best = c.hits.slice(0, 40);
+    const hit = best[Math.floor(Math.random() * best.length)];
+    return Buffer.from((await axios.get(hit.largeImageURL, { responseType: "arraybuffer", timeout: 25000 })).data);
+  } catch (e) {
+    console.log(`[ namedp ] Pixabay photo not available (${e.response ? "HTTP " + e.response.status : e.message}), using the plain design`);
+    return null;
+  }
+}
 
 // fancy letters (𝐒𝐡𝐚𝐲𝐚𝐧) -> normal letters; no emojis (the server fonts can't draw them)
 const plain = (s) => String(s || "").normalize("NFKC").replace(/[\p{Extended_Pictographic}‍️\u{1F1E6}-\u{1F1FF}]/gu, "").replace(/\s+/g, " ").trim();
@@ -124,13 +189,30 @@ function layoutName(ctx, name, maxW) {
     }
     if (best && best.size > size) { lines = best.lines; size = best.size; }
   }
+  // couple names: keep the heart with the first name ("Ali ♥" / "Uzma"), never at the start of a line
+  if (lines.length == 2 && name.includes(" ♥ ")) {
+    const [a, b] = name.split(" ♥ ");
+    lines = [`${a} ♥`, b];
+    while (size > 60 && !fits(lines, size)) size -= 4;
+  }
   return { lines, size };
 }
 
-async function drawDP({ name, sub, style, avatar }) {
+async function drawDP({ name, sub, style, avatar, background }) {
   const { createCanvas, loadImage } = require("canvas");
   const c = createCanvas(SIZE, SIZE), ctx = c.getContext("2d");
-  const look = paintStyle(ctx, style, !!avatar);
+  const look = paintStyle(ctx, style, !!avatar || !!background);
+  if (background) {
+    // the photo covers the designed background, with a little of the style's colour showing through
+    const bg = await loadImage(background), s = Math.min(bg.width, bg.height);
+    ctx.globalAlpha = 0.82;
+    ctx.drawImage(bg, (bg.width - s) / 2, (bg.height - s) / 2, s, s, 0, 0, SIZE, SIZE);
+    ctx.globalAlpha = 1;
+    // darker toward the name, so it is always easy to read
+    const shade = ctx.createLinearGradient(0, 0, 0, SIZE);
+    shade.addColorStop(0, "rgba(0,0,0,0.15)"); shade.addColorStop(0.45, "rgba(0,0,0,0.35)"); shade.addColorStop(1, "rgba(0,0,0,0.65)");
+    ctx.fillStyle = shade; ctx.fillRect(0, 0, SIZE, SIZE);
+  }
 
   let nameTop = SIZE / 2 + 40;
   if (avatar) {                                   // round photo above the name
@@ -161,7 +243,7 @@ async function drawDP({ name, sub, style, avatar }) {
   if (sub) {
     ctx.font = `${Math.max(34, Math.min(64, realSize * 0.35))}px Sans`;
     let sz = parseInt(ctx.font); while (ctx.measureText(sub).width > SIZE - 200 && sz > 26) { sz -= 2; ctx.font = `${sz}px Sans`; }
-    ctx.fillStyle = look.sub; ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 8;
+    ctx.fillStyle = background ? "#f5f5f5" : look.sub; ctx.shadowColor = "rgba(0,0,0,0.7)"; ctx.shadowBlur = background ? 12 : 8;
     ctx.fillText(sub, SIZE / 2, Math.min(y + 30, SIZE - 120));
   }
   return c.toBuffer("image/png");
@@ -171,33 +253,59 @@ module.exports.run = async function ({ api, event, args, Users }) {
   const { threadID, messageID, senderID } = event;
   const p = global.config.PREFIX;
   const input = (args || []).join(" ").trim();
-  if (/^(styles?|themes?|list|help)$/i.test(input))
-    return api.sendMessage(`🎨 Styles:\n${NAMES.map(n => `• ${n} — ${STYLES[n]}`).join("\n")}\n\nHow to use:\n${p}namedp Shayan | neon\n${p}namedp Ali | gold | Attitude King\n${p}namedp Hansal | love | photo   (adds your picture)\n${p}namedp @friend | fire`, threadID, messageID);
+  if (/^(styles?|themes?|list|help|kinds?)$/i.test(input))
+    return api.sendMessage(`🎨 Kinds of DP:\n• boy, girl, couple, sad, love\n• ${NAMES.filter(n => n != "love").join(", ")}\n\nExamples:\n${p}namedp boy | Shayan\n${p}namedp girl | Ayesha\n${p}namedp sad\n${p}namedp love\n${p}namedp couple Ali and Uzma\n${p}namedp Ali | gold | Attitude King\n${p}namedp Hansal | love | photo   (adds your picture)\n${p}namedp Ali | dark | plain   (no background photo)`, threadID, messageID);
 
   const mentionIDs = Object.keys(event.mentions || {});
   const uid = mentionIDs[0] || (event.type == "message_reply" && event.messageReply ? event.messageReply.senderID : senderID);
   let text = input;
   for (const id of mentionIDs) text = text.replace(event.mentions[id], "");
 
+  // the kind can be the first word ("boy Shayan", "boy | Shayan") or any part ("Shayan | boy")
   let parts = text.split("|").map(x => x.trim()).filter(Boolean);
+  let kind = null;
+  if (parts.length) { const first = parts[0].split(/\s+/); const k = kindOf(first[0]); if (k) { kind = k; parts[0] = first.slice(1).join(" "); } }
+  const PHOTO = ["photo", "pic", "dp", "picture", "tasveer"], PLAIN = ["plain", "simple", "nobg"];
   const lower = parts.map(x => x.toLowerCase());
-  const style = lower.find(x => NAMES.includes(x)) || NAMES[Math.floor(Math.random() * NAMES.length)];
-  const withPhoto = lower.some(x => ["photo", "pic", "dp", "picture", "tasveer"].includes(x));
-  parts = parts.filter(x => !NAMES.includes(x.toLowerCase()) && !["photo", "pic", "dp", "picture", "tasveer"].includes(x.toLowerCase()));
-  let name = plain(parts[0]);
-  if (!name) { try { name = plain(await Users.getNameUser(uid)); } catch (e) { } }
-  if (!name) return api.sendMessage(`Write a name, e.g. ${p}namedp Shayan | neon\nAll styles: ${p}namedp styles`, threadID, messageID);
-  name = name.slice(0, 40);
-  const sub = plain(parts.slice(1).join(" | ")).slice(0, 60);
+  const withPhoto = lower.some(x => PHOTO.includes(x));
+  const plainDesign = lower.some(x => PLAIN.includes(x));
+  let look = null;   // a style word next to the kind changes only the look, e.g. "boy | Shayan | neon"
+  for (const x of lower) { const k = kindOf(x); if (!k) continue; if (!kind) kind = k; else if (NAMES.includes(k) && k != kind) look = k; }
+  parts = parts.filter(x => x && !kindOf(x) && !PHOTO.includes(x.toLowerCase()) && !PLAIN.includes(x.toLowerCase()));
+  if (!kind) kind = NAMES[Math.floor(Math.random() * NAMES.length)];
+  const looks = KINDS[kind].looks;
+  const style = look || looks[Math.floor(Math.random() * looks.length)];
+
+  // "ayesha" -> "Ayesha" (only words typed all in small letters; styled names like "BuTt" stay as typed)
+  const nice = (n) => String(n || "").split(" ").map(w => w && w == w.toLowerCase() ? w[0].toUpperCase() + w.slice(1) : w).join(" ");
+  const myName = async (id) => { try { return plain(await Users.getNameUser(id)); } catch (e) { return ""; } };
+  let name, sub = "";
+  if (kind == "couple") {
+    // "Ali and Uzma", "Ali | Uzma", "@Uzma" (you + Uzma), "Uzma" (you + Uzma)
+    let names = parts.length >= 2 ? parts.slice(0, 2) : String(parts[0] || "").split(/\s+(?:and|aur|or|with|n)\s+|\s*[&+♥❤]\s*/i).filter(Boolean);
+    names = names.map(plain).filter(Boolean);
+    if (names.length < 2 && mentionIDs[0]) names.push(plain(String(event.mentions[mentionIDs[0]]).replace(/^@/, "")) || await myName(mentionIDs[0]));
+    if (names.length < 2) names.unshift(await myName(senderID));
+    names = names.filter(Boolean).slice(0, 2);
+    if (names.length < 2) return api.sendMessage(`Write two names, e.g. ${p}namedp couple Ali and Uzma`, threadID, messageID);
+    name = `${nice(names[0]).slice(0, 18)} ♥ ${nice(names[1]).slice(0, 18)}`;
+    sub = plain(parts.slice(2).join(" | ")).slice(0, 60);
+  } else {
+    name = nice(plain(parts[0])) || await myName(uid);
+    if (!name) return api.sendMessage(`Write a name, e.g. ${p}namedp boy | Shayan\nAll kinds: ${p}namedp styles`, threadID, messageID);
+    name = name.slice(0, 40);
+    sub = plain(parts.slice(1).join(" | ")).slice(0, 60);
+  }
 
   const fs = require("fs"), path = require("path");
   const file = path.join(__dirname, "cache", `namedp_${Date.now()}_${Math.floor(Math.random() * 1e6)}.png`);
   try {
     api.setMessageReaction("⌛", messageID, () => { }, true);
     const avatar = withPhoto ? await require("../../utils/pairgif.js").getAvatar(api, uid) : null;
-    fs.writeFileSync(file, await drawDP({ name, sub, style, avatar }));
+    const background = plainDesign ? null : await backgroundPhoto(kind);
+    fs.writeFileSync(file, await drawDP({ name, sub, style, avatar, background }));
     api.setMessageReaction("✅", messageID, () => { }, true);
-    return api.sendMessage({ body: `🖼️ Your name DP is ready! (${STYLES[style]})\nMore styles: ${p}namedp styles`, attachment: fs.createReadStream(file) }, threadID, () => { try { fs.unlinkSync(file); } catch (e) { } }, messageID);
+    return api.sendMessage({ body: `🖼️ Your ${KINDS[kind].label} DP is ready!\nMore kinds: ${p}namedp styles`, attachment: fs.createReadStream(file) }, threadID, () => { try { fs.unlinkSync(file); } catch (e) { } }, messageID);
   } catch (e) {
     try { fs.unlinkSync(file); } catch (err) { }
     console.log(`[ namedp ] Failed: ${e.message}`);
@@ -207,4 +315,5 @@ module.exports.run = async function ({ api, event, args, Users }) {
 };
 
 module.exports.drawDP = drawDP;
+module.exports.backgroundPhoto = backgroundPhoto;
 module.exports.STYLES = NAMES;
