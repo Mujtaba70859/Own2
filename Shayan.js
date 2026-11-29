@@ -336,7 +336,13 @@ function onBot({ models: botModel }) {
 
 // Log async errors instead of silently swallowing them, so failing commands can be identified
 process.on('unhandledRejection', (err) => {
-    logger(`Unhandled promise rejection: ${err && err.stack ? err.stack : err}`, '[ ERROR ]');
+    // a message Facebook refused: utils/safety.js already logged it as "[ SEND ] Could not send ...", don't repeat
+    if (err && typeof err == 'object' && !err.stack && (err.error || err.errorSummary)) return;
+    let text;
+    if (err && err.stack) text = err.stack;
+    else if (err && typeof err == 'object') { try { text = JSON.stringify(err).slice(0, 500); } catch (e) { text = String(err); } }
+    else text = String(err);
+    logger(`Unhandled promise rejection: ${text}`, '[ ERROR ]');
 });
 // An error thrown inside some command's callback must not take the whole bot down: log it and keep running
 process.on('uncaughtException', (err) => {
