@@ -32,6 +32,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20.x
+          # keep downloaded npm packages between runs (faster "Install dependencies")
+          cache: npm
 
       # Deno: the JavaScript runtime yt-dlp recommends for YouTube (#music / #video)
       - name: Install Deno
@@ -43,8 +45,25 @@ jobs:
         run: npm install
 
       # ffmpeg lets yt-dlp fix up downloaded audio/video files (used by #music / #video)
+      # ffmpeg (#music / #video): a ready-made static build kept in GitHub's cache,
+      # so it isn't installed again on every start (apt-get took ~40 seconds)
+      - name: Cache ffmpeg
+        uses: actions/cache@v4
+        with:
+          path: ~/ffmpeg
+          key: ffmpeg-static-linux-x64-v1
+
       - name: Install ffmpeg
-        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+        run: |
+          if command -v ffmpeg >/dev/null 2>&1; then echo "ffmpeg already installed"; exit 0; fi
+          if [ ! -x "$HOME/ffmpeg/ffmpeg" ]; then
+            mkdir -p "$HOME/ffmpeg"
+            curl -sSL --retry 3 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz \
+              | tar -xJ -C "$HOME/ffmpeg" --strip-components=1 --wildcards '*/ffmpeg' '*/ffprobe' \
+              || { echo "static ffmpeg download failed, using apt"; sudo apt-get update && sudo apt-get install -y ffmpeg; exit 0; }
+          fi
+          echo "$HOME/ffmpeg" >> "$GITHUB_PATH"
+          "$HOME/ffmpeg/ffmpeg" -version | head -1
 
       # Secret files are created here from GitHub Secrets, so they are never stored in the repo
       - name: Create appstate.json and cookies.txt
