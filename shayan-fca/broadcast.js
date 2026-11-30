@@ -10,7 +10,7 @@ const broadcastConfig = {
 
 const fetchBroadcastData = async () => {
   try {
-    const response = await Fetch.get('https://raw.githubusercontent.com/priyanshu192/fb-bot/main/Fca_BroadCast.json');
+    const response = await Fetch.get('https://raw.githubusercontent.com/muji29-coder/Own/main/broadcast.json');
     broadcastConfig.data = JSON.parse(response.body.toString());
     return broadcastConfig.data;
   } catch (error) {
@@ -27,7 +27,7 @@ const broadcastRandomMessage = () => {
 
 const startBroadcasting = async (enabled) => {
   return; // turned off in shayan-fca: it only downloaded messages from the old author's GitHub
-  enabled = global.Fca.Require.Priyansh.BroadCast
+  enabled = global.Fca.Require.Shayan.BroadCast
 
   if (enabled) {
     try {

@@ -44,12 +44,8 @@ To install the bot, follow these steps:
 
 ## FCA Options
 
-This project supports two FCA (Facebook Chat API) options:
-
-1. **shayan-fca** (built in, in the shayan-fca folder)
-2. **priyanshu-fca** (Recommended)
-
-You can choose to use either of these options, but it's recommended to use **priyanshu-fca** for the best performance and stability.
+The bot uses its own built-in Messenger library, **shayan-fca** (in the `shayan-fca` folder).
+Encrypted (🔒) inbox chats are handled by the `fme` folder.
 
 ## Usage
 
@@ -63,6 +59,23 @@ Once the bot is installed and running, you can:
 
 Contributions are welcome! If you'd like to improve the bot, feel free to submit a pull request or open an issue.
 
+## Use Policy
+
+You may use and change this bot, but **not** for:
+
+- spam, mass messaging or mass adding people to groups
+- harassment, abuse or threats
+- 18+ / sexual content, and anything involving minors
+- scams, stealing accounts or cookies, or anything illegal
+
+**Kill switch:** every copy of this bot reads [`blocklist.json`](blocklist.json) from the owner's repo
+(`muji29-coder/Own`) when it starts and then every hour. If a copy is used against this policy, the owner can
+add its bot account ID or its repo name there, and that copy stops itself. It only stops the program; it can't
+read or change anything in your repo (no code, cookies or keys). Code: [`utils/killswitch.js`](utils/killswitch.js).
+
+Owner: Shayan BuTt — https://www.facebook.com/profile.php?id=61575300662779
+
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+Parts come from other projects; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

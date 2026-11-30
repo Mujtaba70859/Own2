@@ -1,0 +1,6 @@
+{
+  "_how": "Copies of this bot read this file every hour. Put a bot's Facebook ID in 'bots' or a GitHub repo name (owner/repo) in 'repos' to stop that copy. See utils/killswitch.js",
+  "bots": [],
+  "repos": [],
+  "message": "This copy was used against the owner's rules (spam, harassment, 18+ content). Contact Shayan BuTt: https://www.facebook.com/profile.php?id=61575300662779"
+}

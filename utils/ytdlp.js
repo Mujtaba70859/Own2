@@ -144,4 +144,40 @@ async function downloadYouTube(videoId, type, outDir) {
     throw new Error("Download failed, please try again in a little while.");
 }
 
-module.exports = { downloadYouTube, ensureReady };
+/**
+ * Download the video of a Facebook / Instagram (or other site) link as mp4.
+ * Resolves to the downloaded file path. Rejects with a user-friendly Error.
+ */
+async function downloadLink(url, outDir, { maxSeconds = 10 * 60 } = {}) {
+    if (!/^https?:\/\/\S+$/i.test(String(url))) throw new Error("That doesn't look like a link.");
+    await ensureReady();
+    fs.mkdirSync(outDir, { recursive: true });
+    const prefix = path.join(outDir, `link_${Date.now()}_${Math.floor(Math.random() * 1e6)}`);
+    const dir = path.dirname(prefix), base = path.basename(prefix);
+    const args = [
+        "--no-playlist", "--no-progress", "--no-warnings", "--no-mtime",
+        "-f", "best[ext=mp4]/bestvideo[ext=mp4]+bestaudio[ext=m4a]/best",
+        "--merge-output-format", "mp4",
+        "--max-filesize", MAX_FILESIZE,
+        "--match-filters", `duration<=${maxSeconds}`,
+        "-o", prefix + ".%(ext)s"
+    ];
+    const cookies = cookiesFile();
+    if (cookies) args.push("--cookies", cookies);
+    args.push(url);
+    const res = await run(args, 3 * 60 * 1000);
+    const out = res.stdout + "\n" + res.stderr;
+    const file = fs.readdirSync(dir).find((f) => f.startsWith(base) && !f.endsWith(".part") && !f.endsWith(".ytdl"));
+    if (file && !res.error) return path.join(dir, file);
+    cleanup(prefix);
+    if (/larger than max-filesize/i.test(out)) throw new Error(`The video is bigger than ${MAX_FILESIZE}B (Messenger limit).`);
+    if (/does not pass filter/i.test(out)) throw new Error(`The video is too long (max ${maxSeconds / 60} minutes).`);
+    if (/only works when logged-in|login required|log in to|account credentials|this video is private|private video|age[- ]restricted|confirm your age/i.test(out)) throw new Error("This video is private or needs a login, so it can't be downloaded.");
+    if (/unsupported url|no video formats|no video could be found|video unavailable|not available/i.test(out)) throw new Error("No video was found at this link (it may be deleted or private).");
+    if (/timed out|unable to download webpage|connection|temporarily unavailable|HTTP Error 5\d\d/i.test(out)) throw new Error("Couldn't reach the website right now, please try again later.");
+    const errLine = out.split("\n").filter((l) => /ERROR/.test(l)).pop();
+    console.log("[ yt-dlp ] link: " + (errLine || (res.error && res.error.message) || "unknown error"));
+    throw new Error("Couldn't download this video, please try again later.");
+}
+
+module.exports = { downloadYouTube, downloadLink, ensureReady };

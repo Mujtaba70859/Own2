@@ -154,7 +154,7 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
 
     global.mqttClient.on('connect', function () {
         if (!global.Fca.Data.Setup || global.Fca.Data.Setup == undefined) {
-            if (global.Fca.Require.Priyansh.RestartMQTT_Minutes != 0 && global.Fca.Data.StopListening != true) { 
+            if (global.Fca.Require.Shayan.RestartMQTT_Minutes != 0 && global.Fca.Data.StopListening != true) { 
                 global.Fca.Data.Setup = true;
                 setTimeout(() => {
                     global.Fca.Require.logger.Warning("Closing MQTT Client...");
@@ -162,27 +162,27 @@ function listenMqtt(defaultFuncs, api, ctx, globalCallback) {
                     global.Fca.Require.logger.Warning("Reconnecting MQTT Client...");
                     global.Fca.Data.Setup = false;
                     getSeqID();
-                }, Number(global.Fca.Require.Priyansh.RestartMQTT_Minutes) * 60 * 1000);
+                }, Number(global.Fca.Require.Shayan.RestartMQTT_Minutes) * 60 * 1000);
             }        
         }
         if (process.env.OnStatus == undefined) {
             global.Fca.Require.logger.Normal("Bạn Đang Sài Phiên Bản: Premium Access");
-            if (Number(global.Fca.Require.Priyansh.AutoRestartMinutes) == 0) {
+            if (Number(global.Fca.Require.Shayan.AutoRestartMinutes) == 0) {
                 // something
             }
-            else if (Number(global.Fca.Require.Priyansh.AutoRestartMinutes < 10)) {
+            else if (Number(global.Fca.Require.Shayan.AutoRestartMinutes < 10)) {
                 log.warn("AutoRestartMinutes","The number of minutes to automatically restart must be more than 10 minutes");
             }
-            else if (Number(global.Fca.Require.Priyansh.AutoRestartMinutes) < 0) {
+            else if (Number(global.Fca.Require.Shayan.AutoRestartMinutes) < 0) {
                 log.warn("AutoRestartMinutes","Invalid auto-restart minutes!");
             }
             else {
-                global.Fca.Require.logger.Normal(global.Fca.getText(global.Fca.Require.Language.Src.AutoRestart,global.Fca.Require.Priyansh.AutoRestartMinutes));
-                global.Fca.Require.logger.Normal("Auto Restart MQTT Client After: " + global.Fca.Require.Priyansh.RestartMQTT_Minutes + " Minutes");
+                global.Fca.Require.logger.Normal(global.Fca.getText(global.Fca.Require.Language.Src.AutoRestart,global.Fca.Require.Shayan.AutoRestartMinutes));
+                global.Fca.Require.logger.Normal("Auto Restart MQTT Client After: " + global.Fca.Require.Shayan.RestartMQTT_Minutes + " Minutes");
                 setInterval(() => { 
                     global.Fca.Require.logger.Normal(global.Fca.Require.Language.Src.OnRestart);
                     process.exit(1);
-                }, Number(global.Fca.Require.Priyansh.AutoRestartMinutes) * 60000);
+                }, Number(global.Fca.Require.Shayan.AutoRestartMinutes) * 60000);
             }
             require('../broadcast').startBroadcasting();
             const MemoryManager = require('../Extra/Src/Release_Memory');
@@ -765,12 +765,12 @@ module.exports = function (defaultFuncs, api, ctx) {
             .then(utils.parseAndCheckLogin(ctx, defaultFuncs))
             .then((resData) => {
                 if (utils.getType(resData) != "Array") {
-                    if (global.Fca.Require.Priyansh.AutoLogin) {
+                    if (global.Fca.Require.Shayan.AutoLogin) {
                         return global.Fca.Require.logger.Warning(global.Fca.Require.Language.Index.AutoLogin, function() {
                             return global.Fca.Action('AutoLogin');
                         });
                     }
-                    else if (!global.Fca.Require.Priyansh.AutoLogin) {
+                    else if (!global.Fca.Require.Shayan.AutoLogin) {
                         return global.Fca.Require.logger.Error(global.Fca.Require.Language.Index.ErrAppState);
                     }
                     return;

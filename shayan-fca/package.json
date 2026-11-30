@@ -1,7 +1,7 @@
 {
   "name": "shayan-fca",
   "version": "1.0.0",
-  "description": "Facebook Messenger chat library for Shayan BuTt's bot (based on fca-priyansh 18.0.0, MIT)",
+  "description": "Facebook Messenger chat library for Shayan BuTt's bot (MIT, see LICENSE)",
   "main": "index.js",
   "author": "Shayan BuTt",
   "license": "MIT",

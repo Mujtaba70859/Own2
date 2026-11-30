@@ -5,32 +5,32 @@
 
 # Shayan.js 
 
-priyansh.errorFormat=Malformed module!
-priyansh.nameExist=Module's name is similar to another module!
-priyansh.notFoundLanguage=Module %1 don't support your language
-priyansh.notFoundPackage=Can't find package %1 support for module %2, installing...
-priyansh.cantInstallPackage=Can't install package %1 for module %2, error: %3
-priyansh.loadedPackage=Installed whole package successfully for module %1
-priyansh.loadedConfig=Installed config successfully for module %1
-priyansh.cantLoadConfig=Can't install config of module %1, error: %2
-priyansh.cantOnload=Can't launch setup of module %1, error: %1
-priyansh.successLoadModule=Successfully installed module %1
-priyansh.failLoadModule=Can't install module %1, error: %2
-priyansh.finishLoadModule=Installed %1 module commands and %2 module events successfully 
-priyansh.foundPathAppstate=Found file appstate
-priyansh.notFoundPathAppstate=Can't find file appstate
-priyansh.checkListGban=Cheking global ban list...
-priyansh.banDevice=Your device have been banned from miraiproject, please contact to facebook https://fb.me/catalizcs to know more information or asking for unban key, if you already have unban key, please fill it below.
-priyansh.keyNotSameFormat=Wrong format, code must contain 6 number.
-priyansh.codeInputExpired=Your code is wrong or out of date.
-priyansh.unbanDeviceSuccess=Your device are unban now, please restart to use.
-priyansh.userBanned=You had been banned from miraiproject when %1 with reason: %2. Please contact to facebook https://fb.me/catalizCS to have more information!
-priyansh.finishCheckListGban=Checked global ban list
-priyansh.handleListenError=handleListene has occurred some unexpected errorr, error : %1
-priyansh.warningSourceCode=DETECTED THAT SOURCE CODE'S STRUCTURE HAD BEEN CHANGED , STOP NOW!
-priyansh.refreshListen=Refreshed handleListener...
-priyansh.successConnectDatabase=Connected to database successfully!
-priyansh.failConnectDatabase=Failed to connect to database, error: %1
+shayan.errorFormat=Malformed module!
+shayan.nameExist=Module's name is similar to another module!
+shayan.notFoundLanguage=Module %1 don't support your language
+shayan.notFoundPackage=Can't find package %1 support for module %2, installing...
+shayan.cantInstallPackage=Can't install package %1 for module %2, error: %3
+shayan.loadedPackage=Installed whole package successfully for module %1
+shayan.loadedConfig=Installed config successfully for module %1
+shayan.cantLoadConfig=Can't install config of module %1, error: %2
+shayan.cantOnload=Can't launch setup of module %1, error: %1
+shayan.successLoadModule=Successfully installed module %1
+shayan.failLoadModule=Can't install module %1, error: %2
+shayan.finishLoadModule=Installed %1 module commands and %2 module events successfully 
+shayan.foundPathAppstate=Found file appstate
+shayan.notFoundPathAppstate=Can't find file appstate
+shayan.checkListGban=Cheking global ban list...
+shayan.banDevice=Your device have been banned from miraiproject, please contact to facebook https://fb.me/catalizcs to know more information or asking for unban key, if you already have unban key, please fill it below.
+shayan.keyNotSameFormat=Wrong format, code must contain 6 number.
+shayan.codeInputExpired=Your code is wrong or out of date.
+shayan.unbanDeviceSuccess=Your device are unban now, please restart to use.
+shayan.userBanned=You had been banned from miraiproject when %1 with reason: %2. Please contact to facebook https://fb.me/catalizCS to have more information!
+shayan.finishCheckListGban=Checked global ban list
+shayan.handleListenError=handleListene has occurred some unexpected errorr, error : %1
+shayan.warningSourceCode=DETECTED THAT SOURCE CODE'S STRUCTURE HAD BEEN CHANGED , STOP NOW!
+shayan.refreshListen=Refreshed handleListener...
+shayan.successConnectDatabase=Connected to database successfully!
+shayan.failConnectDatabase=Failed to connect to database, error: %1
 
 # includes/listen.js
 

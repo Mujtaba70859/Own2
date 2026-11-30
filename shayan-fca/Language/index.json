@@ -67,7 +67,7 @@
                 "DownloadingNode": "Đang tải phiên bản Node V14 Được Hỗ Trợ !",
                 "NodeDownloadingComplete": "Tải Phiên Bản Node V14 Thành Công !",
                 "RestartRequire": "Tải Thành Công, Yêu Cầu Người Dùng Restart Máy Để Có Tác Dụng!",
-                "ErrNodeDownload": "Đã Xảy Ra Lỗi Trong Lúc Tự Động Tải Node Phiên Bản 14, Hãy Liên Hệ Fb.com/Priyanshu.Rajput.Official!",
+                "ErrNodeDownload": "Đã Xảy Ra Lỗi Trong Lúc Tự Động Tải Node Phiên Bản 14, Hãy Liên Hệ https://www.facebook.com/profile.php?id=61575300662779!",
                 "RestartingN": "Đang Khởi Động Lại Chương Trình",
                 "Rebuilding": "Đang Rebuild Lại Package NPM tránh lỗi !",
                 "ErrRebuilding": "Đã Sảy Ra Lỗi Tại Khu Vực Rebuilding - npm install",
@@ -133,7 +133,7 @@
                 "SubmitErrSuccess": "Error Report Sent To Server !",
                 "ErrorWhileSendErr": "An error occurred while trying to send an error to the server !",
                 "OnProcess": "Start the Login Process !",
-                "BackupNoti": "Changing AppState From Backup, If This Continues, Contact Fb.com/Priyanshu.Rajput.Official",
+                "BackupNoti": "Changing AppState From Backup, If This Continues, Contact https://www.facebook.com/profile.php?id=61575300662779",
                 "ErrGetPassWord": "Error Retrieving AppState Encryption Password !",
                 "ErrGenerateKey": "Error Creating Password For AppState !",
                 "UnsupportedDevice": "Your Operating System Is Currently Not Supported !",
@@ -144,7 +144,7 @@
                 "InvaildAppState": "AppState Not Recognized, Please Replace AppState !",
                 "YourAppStatePass": "Your AppState Password Is: %1",
                 "BackupFailed": "AppState Backup Failed !",
-                "ScreenShotConsoleAndSendToAdmin": "Take a Screenshot of This Line And Send It To Facebook: Fb.com/Priyanshu.Rajput.Official",
+                "ScreenShotConsoleAndSendToAdmin": "Take a Screenshot of This Line And Send It To Facebook: https://www.facebook.com/profile.php?id=61575300662779",
                 "DoneLogin": "Complete the Login Process !",
                 "AutoCheckUpdate": "Checking for Updates !",
                 "NewVersionFound": "New Version, Ready to Update: %1 => %2",
@@ -188,7 +188,7 @@
                 "EVMChange": "Changing replit.nix to support node v14!",
                 "EVMChangeSuccess": "Successfully changed replit.nix, go ahead and restart!",
 
-                "2FaBypassCheckpoint": "The account you are trying to log in to with 2FA has encountered a checkpoint error. There is currently no fix for 2FA checkpoints. Please contact Fb.com/Priyanshu.Rajput.Official for detailed troubleshooting instructions.\n\n ERROR CODE: %1",
+                "2FaBypassCheckpoint": "The account you are trying to log in to with 2FA has encountered a checkpoint error. There is currently no fix for 2FA checkpoints. Please contact https://www.facebook.com/profile.php?id=61575300662779 for detailed troubleshooting instructions.\n\n ERROR CODE: %1",
 
                 "Ws_TypeUserName": "Please enter a username for your websocket extension account: ",
                 "Ws_TypePassWord": "Please enter a password for your websocket extension account: ",
@@ -202,7 +202,7 @@
                  "WishMessage": [
                     "Have a Nice Day !",
                     "Hello how are you !",
-                    "Thank You For Using Priyansh's FCA !"
+                    "Thank You For Using Shayan's FCA !"
                 ]
             },
             "ExtraGetThread": {

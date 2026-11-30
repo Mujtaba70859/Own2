@@ -114,7 +114,12 @@ async function geminiModelCall(text, geminiKey, geminiModel) {
 }
 
 // Try SimSimi first; if it fails for any reason, fall back to Gemini.
+// Answers taught with #teach (data/teach.json) come before everything else.
 async function getReply(text) {
+    try {
+        const taught = require("./teach.js").answerFor(text);
+        if (taught) return { answer: taught, source: "teach" };
+    } catch (e) { }
     const sim = await simsimi(text);
     if (sim.answer) return sim;
     if (sim.error != "noanswer") console.log(`[ SIM ] SimSimi: ${errorText[sim.error]}${sim.detail ? " (" + sim.detail + ")" : ""}`);

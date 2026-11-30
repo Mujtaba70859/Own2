@@ -1,65 +1,39 @@
-const getFbVideoInfo = require("priyansh-fb-downloader");
-const axios = require("axios");
-const fs = require("fs-extra");
-const tempy = require('tempy');
-
 module.exports.config = {
     name: "fbautodownload",
-    version: "1.0.0",
+    version: "2.0.0",
     hasPermssion: 0,
     credits: "Shayan BuTt",
-    description: "Downloads Facebook video from HD link provided",
+    description: "Send a Facebook video link in the chat and the bot sends the video",
     commandCategory: "utility",
-    usages: "[Facebook video URL]",
-    cooldowns: 5,
-    dependencies: {
-        "priyansh-fb-downloader": "2.0.0",
-        "axios": "0.21.1",
-        "fs-extra": "10.0.0",
-        "tempy": "0.4.0"
-    }
+    usages: "(automatic: just send a Facebook video/reel link)",
+    cooldowns: 5
 };
 
-module.exports.handleEvent = async function({ api, event }) {
-            if (event.type === "message" && event.body) {
-                if (event.body.startsWith("https://www.facebook.com/share/") || event.body.startsWith("https://www.facebook.com/reel/")) {
-            try {
+// Downloads with yt-dlp (utils/ytdlp.js), the same tool #music and #video use.
+const LINK = /https?:\/\/(?:www\.|m\.|web\.)?(?:facebook\.com\/(?:share\/(?:v|r)\/|reel\/|watch\/?\?v=|[^\s/]+\/videos\/|video\.php\?v=)|fb\.watch\/)\S+/i;
 
-            const videoInfo = await getFbVideoInfo(event.body);
-            const hdLink = videoInfo.hd;
-            const response = await axios.get(hdLink, { responseType: 'stream' });
-            const tempFilePath = tempy.file({ extension: 'mp4' });
-            const writer = fs.createWriteStream(tempFilePath);
-            response.data.pipe(writer);
-
-            writer.on('finish', async () => {
-                const attachment = fs.createReadStream(tempFilePath);
-                await api.sendMessage({
-                    attachment,
-                    body: "Here's the video you requested:"
-                }, event.threadID, (err) => {
-                    if (err) console.error("Error sending message:", err);
-                });
-                fs.unlinkSync(tempFilePath);
-
-            });
-
-            writer.on('error', (err) => {
-                console.error("Error writing file:", err);
-                api.sendMessage("An error occurred while processing the video. Please try again later.", event.threadID, event.messageID);
-            });
-        } catch (error) {
-            console.error('Error downloading Facebook video:', error);
-            api.sendMessage("An error occurred while downloading the Facebook video. Please try again later.", event.threadID, event.messageID);
-        }
+async function sendVideo(api, event, url, site) {
+    const fs = require("fs"), path = require("path");
+    api.setMessageReaction("⌛", event.messageID, () => { }, true);
+    let file;
+    try {
+        file = await require("../../utils/ytdlp.js").downloadLink(url, path.join(__dirname, "cache"));
+        api.setMessageReaction("✅", event.messageID, () => { }, true);
+        return api.sendMessage({ body: `🎬 Here is the ${site} video:`, attachment: fs.createReadStream(file) }, event.threadID, () => { try { fs.unlinkSync(file); } catch (e) { } }, event.messageID);
+    } catch (e) {
+        if (file) try { fs.unlinkSync(file); } catch (err) { }
+        api.setMessageReaction("❌", event.messageID, () => { }, true);
+        return api.sendMessage(`❌ ${e.message}`, event.threadID, event.messageID);
     }
 }
+module.exports.sendVideo = sendVideo;
+
+module.exports.handleEvent = function ({ api, event }) {
+    if (!event.body || String(event.senderID) == String(api.getCurrentUserID())) return;
+    const m = String(event.body).match(LINK);
+    if (m) return sendVideo(api, event, m[0], "Facebook");
 };
 
-module.exports.run = async function ({ api, event }) {
-  return api.sendMessage(
-    `This command does not support direct execution.`,
-    event.threadID,
-    event.messageID,
-  );
+module.exports.run = function ({ api, event }) {
+    return api.sendMessage("Just send a Facebook video or reel link in the chat, and I'll send the video.", event.threadID, event.messageID);
 };

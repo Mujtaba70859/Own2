@@ -1,6 +1,6 @@
 # Security Policy
 
-+ if have any Vulnerability finded contact: Author(Priyansh) or (Facebook.com/Priyanshu.Rajput.Official). Thanks!
++ if have any Vulnerability finded contact: the owner (Shayan BuTt): https://www.facebook.com/profile.php?id=61575300662779. Thanks!
 
 ## Supported Versions
 

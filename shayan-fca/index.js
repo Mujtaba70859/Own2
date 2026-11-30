@@ -22,7 +22,7 @@ global.Fca = new Object({
         return Main;
     },
     Data: new Object({
-        ObjPriyansh: {
+        ObjShayan: {
             "Language": "en",
             "PreKey": "",
             "AutoUpdate": true,
@@ -167,7 +167,7 @@ try {
 
 
     if (!global.Fca.Require.fs.existsSync(process.cwd() + '/ShayanFca.json')) {
-        global.Fca.Require.fs.writeFileSync(process.cwd() + "/ShayanFca.json", JSON.stringify(global.Fca.Data.ObjPriyansh, null, "\t"));
+        global.Fca.Require.fs.writeFileSync(process.cwd() + "/ShayanFca.json", JSON.stringify(global.Fca.Data.ObjShayan, null, "\t"));
         process.exit(1);
     }
 
@@ -176,14 +176,14 @@ try {
 }
 catch (e) {
     global.Fca.Require.logger.Error('Detect Your ShayanFca Settings Invalid!, Carry out default restoration');
-    global.Fca.Require.fs.writeFileSync(process.cwd() + "/ShayanFca.json", JSON.stringify(global.Fca.Data.ObjPriyansh, null, "\t"));     
+    global.Fca.Require.fs.writeFileSync(process.cwd() + "/ShayanFca.json", JSON.stringify(global.Fca.Data.ObjShayan, null, "\t"));     
     process.exit(1)
 }
     if (global.Fca.Require.fs.existsSync(process.cwd() + '/ShayanFca.json')) {
         
         for (let i of All_Variable) {
             if (Data_Setting[i] == undefined) {
-                Data_Setting[i] = global.Fca.Data.ObjPriyansh[i];
+                Data_Setting[i] = global.Fca.Data.ObjShayan[i];
                 global.Fca.Require.fs.writeFileSync(process.cwd() + "/ShayanFca.json", JSON.stringify(Data_Setting, null, "\t"));
             }
             else continue; 
@@ -204,7 +204,7 @@ catch (e) {
             }
             else if (Object_Fca.includes(i)) {
                 if (global.Fca.Require.utils.getType(Data_Setting[i]) != "Object") {
-                    Data_Setting[i] = global.Fca.Data.ObjPriyansh[i];
+                    Data_Setting[i] = global.Fca.Data.ObjShayan[i];
                     global.Fca.Require.fs.writeFileSync(process.cwd() + "/ShayanFca.json", JSON.stringify(Data_Setting, null, "\t"));
                 }
                 else continue;
@@ -212,18 +212,18 @@ catch (e) {
         }
 
         for (let i of Object_Fca) {
-            const All_Paths = utils.getPaths(global.Fca.Data.ObjPriyansh[i]);
+            const All_Paths = utils.getPaths(global.Fca.Data.ObjShayan[i]);
             const Mission = { Main_Path: i, Data_Path: All_Paths }
             for (let i of Mission.Data_Path) {
                 if (Data_Setting[Mission.Main_Path] == undefined) {
-                    Data_Setting[Mission.Main_Path] = global.Fca.Data.ObjPriyansh[Mission.Main_Path];
+                    Data_Setting[Mission.Main_Path] = global.Fca.Data.ObjShayan[Mission.Main_Path];
                     global.Fca.Require.fs.writeFileSync(process.cwd() + "/ShayanFca.json", JSON.stringify(Data_Setting, null, "\t"));      
                 }
                 const User_Data = (utils.getData_Path(Data_Setting[Mission.Main_Path], i, 0))
                 const User_Data_Type = utils.getType(User_Data);
                 if (User_Data_Type == "Number") {
                     const Mission_Path = User_Data == 0 ? i : i.slice(0, User_Data); 
-                    const Mission_Obj = utils.getData_Path(global.Fca.Data.ObjPriyansh[Mission.Main_Path], Mission_Path, 0);
+                    const Mission_Obj = utils.getData_Path(global.Fca.Data.ObjShayan[Mission.Main_Path], Mission_Path, 0);
                     Data_Setting[Mission.Main_Path] = utils.setData_Path(Data_Setting[Mission.Main_Path], Mission_Path, Mission_Obj)
                     global.Fca.Require.fs.writeFileSync(process.cwd() + "/ShayanFca.json", JSON.stringify(Data_Setting, null, "\t"));      
                 }
@@ -236,7 +236,7 @@ catch (e) {
         }
         global.Fca.Require.Language = global.Fca.Require.languageFile.find((/** @type {{ Language: string; }} */i) => i.Language == Data_Setting.Language).Folder;
     } else process.exit(1);
-    global.Fca.Require.Priyansh = Data_Setting;
+    global.Fca.Require.Shayan = Data_Setting;
 }
 catch (e) {
     console.log(e);

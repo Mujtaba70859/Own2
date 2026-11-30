@@ -8,18 +8,18 @@ var language = require("../Language/index.json");
 const fs = require("fs");
 language = language.find(i => i.Language == require(process.cwd() + "/ShayanFca.json").Language).Folder.ExtraGetThread;
 const Always_True = [];
-if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "json") {
+if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "json") {
     if (!fs.existsSync(process.cwd() + "/Horizon_Database/Threads.json")) {
         fs.writeFileSync(process.cwd() + "/Horizon_Database/Threads.json",JSON.stringify({}));
     }
 }
-else if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type != "default" && global.Fca.Require.Priyansh.AntiGetInfo.Database_Type != "json") {
+else if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type != "default" && global.Fca.Require.Shayan.AntiGetInfo.Database_Type != "json") {
     logger.Warning("Database_Type in ShayanFca.json is not valid. Only default and json are valid.");
     process.exit(0);
 }
 
 exports.createData = function(threadID,threadData) {
-    if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "default") {
+    if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "default") {
         try { 
             Database(true).set(String(threadID),Object(threadData));
             logger.Normal(getText(language.CreateDatabaseSuccess,String(threadID)));
@@ -29,7 +29,7 @@ exports.createData = function(threadID,threadData) {
             logger.Warning(getText(language.CreateDatabaseFailure,String(threadID))); 
         }
     }
-    else if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "json") {
+    else if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "json") {
         try {
             try {
                 var data = require(process.cwd() + "/Horizon_Database/Threads.json");
@@ -51,7 +51,7 @@ exports.createData = function(threadID,threadData) {
 }
 
 exports.updateData = function(threadID,threadData) {
-    if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "default") {
+    if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "default") {
         try { 
             Database(true).set(String(threadID),Object(threadData));
             logger.Normal(getText(language.updateDataSuccess,String(threadID)));
@@ -61,7 +61,7 @@ exports.updateData = function(threadID,threadData) {
             logger.Warning(getText(language.updateDataFailure,String(threadID))); 
         }
     }
-    else if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "json") {
+    else if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "json") {
         try {
             try {
                 var data = require(process.cwd() + "/Horizon_Database/Threads.json");
@@ -83,7 +83,7 @@ exports.updateData = function(threadID,threadData) {
 }
 
 exports.updateMessageCount = function(threadID,threadData) {
-    if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "default") {
+    if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "default") {
         try { 
             Database(true).set(String(threadID),Object(threadData));
         }
@@ -91,7 +91,7 @@ exports.updateMessageCount = function(threadID,threadData) {
             console.log(e);
         }
     }
-    else if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "json") {
+    else if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "json") {
         try {
             try {
                 var data = require(process.cwd() + "/Horizon_Database/Threads.json");
@@ -111,7 +111,7 @@ exports.updateMessageCount = function(threadID,threadData) {
 }
 
 exports.getData = function(threadID) {
-    if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "default") {
+    if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "default") {
         let Sw;
         if (Always_True.includes(threadID)) Sw = true
         else Sw = Database(true).has(String(threadID))
@@ -124,7 +124,7 @@ exports.getData = function(threadID) {
             }
         }
     }
-    else if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "json") {
+    else if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "json") {
         try {
             let Sw;
             if (Always_True.includes(threadID)) Sw = true
@@ -147,12 +147,12 @@ exports.getData = function(threadID) {
 }
 
 exports.deleteAll = function(data) {
-    if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "default") {
+    if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "default") {
         for (let i of data) {
             Database(true).delete(String(i));
         }
     }
-    else if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "json") {
+    else if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "json") {
         try {
             var data1 = require(process.cwd() + "/Horizon_Database/Threads.json");
             for (let i of data) {
@@ -167,10 +167,10 @@ exports.deleteAll = function(data) {
 }
 
 exports.getAll = function() {
-    if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "default") {
+    if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "default") {
         return Database(true).list();
     }
-    else if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "json") {
+    else if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "json") {
         try {
             const Data_Res = []
             var data = require(process.cwd() + "/Horizon_Database/Threads.json");
@@ -190,7 +190,7 @@ exports.getAll = function() {
 }
 
 exports.hasData = function(threadID) {
-    if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "default") {
+    if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "default") {
         if (Always_True.includes(threadID)) return true;
         else {
             const Data_Back = Database(true).has(String(threadID));
@@ -198,7 +198,7 @@ exports.hasData = function(threadID) {
             return Data_Back;
         }
     }
-    else if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "json") {
+    else if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "json") {
         try {
             if (Always_True.includes(threadID)) return true;
             else {
@@ -216,7 +216,7 @@ exports.hasData = function(threadID) {
 }
 
 exports.alreadyUpdate = function(threadID) {
-    if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "default") {
+    if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "default") {
         var Time = Database(true).get(String(threadID)).TimeUpdate;
             try { 
                 if (global.Fca.startTime >= (Time + (3600 * 1000))) {
@@ -230,7 +230,7 @@ exports.alreadyUpdate = function(threadID) {
             return true;
         }
     }
-    else if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "json") {
+    else if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "json") {
         try {
             var data = require(process.cwd() + "/Horizon_Database/Threads.json");
             var Time = data[String(threadID)].TimeUpdate;
@@ -254,7 +254,7 @@ exports.alreadyUpdate = function(threadID) {
 }
 
 exports.readyCreate = function(Name) {
-    if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "default") {
+    if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "default") {
         switch (Database(true).has(String(Name))) {
             case true: {
                 if (!Always_True.includes(Name)) Always_True.push(Name);
@@ -271,7 +271,7 @@ exports.readyCreate = function(Name) {
             }
         }
     }
-    else if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "json") {
+    else if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "json") {
         try {
             var data = require(process.cwd() + "/Horizon_Database/Threads.json");
             switch (data.hasOwnProperty(String(Name))) {
@@ -296,10 +296,10 @@ exports.readyCreate = function(Name) {
 }
 
 exports.setLastRun = function(Name,LastRun) {
-    if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "default") {
+    if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "default") {
         Database(true).set(String(Name),String(lastRun(LastRun)));
     }
-    else if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "json") {
+    else if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "json") {
         try {
             var data = require(process.cwd() + "/Horizon_Database/Threads.json");
             data[String(Name)] = String(lastRun(LastRun));
@@ -312,7 +312,7 @@ exports.setLastRun = function(Name,LastRun) {
 }
 
 exports.getLastRun = function(Name) {
-    if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "default") {
+    if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "default") {
         let Sw;
         if (Always_True.includes(Name)) Sw = true;
         else Sw = Database(true).has(String(Name));
@@ -334,7 +334,7 @@ exports.getLastRun = function(Name) {
             }
         }
     }
-    else if (global.Fca.Require.Priyansh.AntiGetInfo.Database_Type == "json") {
+    else if (global.Fca.Require.Shayan.AntiGetInfo.Database_Type == "json") {
         try {
             let Sw;
             if (Always_True.includes(Name)) Sw = true;
