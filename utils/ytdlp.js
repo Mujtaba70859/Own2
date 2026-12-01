@@ -128,19 +128,23 @@ async function downloadYouTube(videoId, type, outDir) {
         if (file && !res.error) return path.join(dir, file);
         cleanup(prefix);
         // only "YouTube hid the formats" problems are worth another player; others won't change
-        if (!/format is not available|n challenge|signature|confirm you.?re not a bot|Sign in to confirm|only images are available|player response/i.test(out)) break;
+        // ("content isn't available, try again later" / 429 / 403 = YouTube limiting this server: another player may get through)
+        if (!/format is not available|n challenge|signature|confirm you.?re not a bot|Sign in to confirm|only images are available|player response|content isn.?t available|try again later|HTTP Error 429|HTTP Error 403/i.test(out)) break;
         console.log(`[ yt-dlp ] ${videoId}: no usable format with player ${players || "default"}, trying another...`);
     }
     if (/larger than max-filesize/i.test(out)) throw new Error(`File is bigger than ${MAX_FILESIZE}B (Messenger limit). Try a shorter one.`);
     if (/does not pass filter/i.test(out)) throw new Error(`Too long. Max length is ${limit.maxSeconds / 60} minutes for ${type}.`);
-    if (/confirm you.?re not a bot|Sign in to confirm/i.test(out)) {
+    if (/confirm you.?re not a bot/i.test(out)) {
         console.log("[ yt-dlp ] YouTube is blocking this server. Add YouTube cookies (YT_COOKIES secret / cookies.txt).");
         throw new Error("YouTube blocked the download on this server. Bot admin needs to add YouTube cookies.");
     }
     const errLine = out.split("\n").filter((l) => /ERROR/.test(l)).pop();
     console.log("[ yt-dlp ] " + (errLine || (res.error && res.error.message) || "unknown error"));
     if (/format is not available|only images are available/i.test(out)) throw new Error("YouTube refused this song right now. Try again later or try another song.");
-    if (/private video|video unavailable|removed|copyright|age/i.test(out)) throw new Error("This video is not available (private, deleted or age-restricted). Try another one.");
+    // YouTube's "This content isn't available, try again later" means it is limiting this server, not that the song is gone
+    if (/content isn.?t available|try again later|HTTP Error 429|too many requests/i.test(out)) throw new Error("YouTube is limiting this server right now. Please try again in a few minutes.");
+    if (/age[- ]restricted|confirm your age|inappropriate for some users/i.test(out)) throw new Error("This video is age-restricted on YouTube, so it can't be downloaded. Try another one.");
+    if (/private video|video is private|has been removed|video unavailable|copyright/i.test(out)) throw new Error("This video is not available (private or deleted). Try another one.");
     throw new Error("Download failed, please try again in a little while.");
 }
 
