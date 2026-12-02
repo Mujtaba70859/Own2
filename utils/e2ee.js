@@ -116,22 +116,9 @@ function wrapApi(api) {
         if (typeof cb === "function") { p.then(d => cb(null, d), e => cb(e)); return p.catch(() => undefined); }
         return p;
     };
-    const origReact = api.setMessageReaction && api.setMessageReaction.bind(api);
-    if (origReact) api.setMessageReaction = function (reaction, messageID, cb, force) {
-        const m = messages.get(String(messageID));
-        if (!connected || !client || !m || m.fromBot) return origReact(reaction, messageID, cb, force);
-        const p = client.sendReaction({ messageId: String(messageID), reaction, threadId: m.threadId, targetSenderJid: m.senderJid });
-        p.then(() => typeof cb == "function" && cb(null), (e) => typeof cb == "function" && cb(e));
-        return p.catch(() => undefined);
-    };
-    const origTyping = api.sendTypingIndicator && api.sendTypingIndicator.bind(api);
-    if (origTyping) api.sendTypingIndicator = function (threadID, cb) {
-        const tid = String(threadID);
-        if (!connected || !client || !e2eeChats.has(tid)) return origTyping(threadID, cb);
-        client.sendTyping({ threadId: tid, isTyping: true }).catch(() => { });
-        if (typeof cb == "function") cb(null);
-        return () => client && client.sendTyping({ threadId: tid, isTyping: false }).catch(() => { });
-    };
+    // Reactions and typing are NOT wrapped: FME's sendReaction/sendTyping just call the bot's own
+    // api.setMessageReaction / api.sendTypingIndicator again, so wrapping them made an endless loop
+    // ("Maximum call stack size exceeded"). They go the normal way.
     return api;
 }
 
