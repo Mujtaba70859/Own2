@@ -1304,7 +1304,7 @@ async function sendE2EEMediaGroup(ctx, input, mediaType, buildMessage) {
     kind: "group",
     chatJid: groupJid,
     messageId,
-    messageType: mediaType,
+    messageType: "text",  // retries must resend with the same <message type> that was sent
     messageApp,
     frankingTag,
     createdAtMs: now()
@@ -1384,7 +1384,7 @@ async function sendE2EEMediaDM(ctx, input, mediaType, buildMessage) {
     kind: "dm",
     chatJid: toJid,
     messageId,
-    messageType: mediaType,
+    messageType: "text",  // Shayan fix: retries must resend with the same <message type> that was sent ("text")
     messageApp,
     frankingTag,
     createdAtMs: now()

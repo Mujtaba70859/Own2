@@ -79,15 +79,56 @@ const KIND = (file) => {
 };
 const MIME = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".gif": "image/gif", ".webp": "image/webp", ".mp4": "video/mp4", ".mov": "video/quicktime", ".webm": "video/webm", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".ogg": "audio/ogg", ".wav": "audio/wav", ".aac": "audio/aac", ".pdf": "application/pdf" };
 
+// file type from the first bytes (for attachments without a file name, e.g. downloads straight from a URL)
+function sniffExt(b) {
+    if (!b || b.length < 12) return "";
+    const hex = b.subarray(0, 4).toString("hex"), s4 = b.subarray(0, 4).toString("latin1");
+    if (hex.startsWith("ffd8ff")) return ".jpg";
+    if (hex == "89504e47") return ".png";
+    if (s4 == "GIF8") return ".gif";
+    if (s4 == "RIFF" && b.subarray(8, 12).toString("latin1") == "WEBP") return ".webp";
+    if (s4 == "RIFF" && b.subarray(8, 12).toString("latin1") == "WAVE") return ".wav";
+    if (b.subarray(4, 8).toString("latin1") == "ftyp") return /^M4A/.test(b.subarray(8, 11).toString("latin1")) ? ".m4a" : ".mp4";
+    if (s4.startsWith("ID3") || (b[0] == 0xff && (b[1] & 0xe0) == 0xe0)) return ".mp3";
+    if (s4 == "OggS") return ".ogg";
+    if (s4 == "%PDF") return ".pdf";
+    if (hex == "1a45dfa3") return ".webm";
+    return "";
+}
+const EXT_OF_TYPE = { "image/jpeg": ".jpg", "image/png": ".png", "image/gif": ".gif", "image/webp": ".webp", "video/mp4": ".mp4", "video/webm": ".webm", "audio/mpeg": ".mp3", "audio/mp4": ".m4a", "audio/ogg": ".ogg", "audio/wav": ".wav", "application/pdf": ".pdf" };
+
 async function readStream(s) {
-    if (Buffer.isBuffer(s)) return { data: s, name: "file.bin" };
-    if (s && s.path && fs.existsSync(s.path)) { try { s.destroy && s.destroy(); } catch (e) { } return { data: fs.readFileSync(s.path), name: path.basename(String(s.path)) }; }
-    const chunks = [];
-    for await (const c of s) chunks.push(Buffer.from(c));
-    return { data: Buffer.concat(chunks), name: path.basename(String((s && s.path) || "file.bin")) };
+    let data, name = "";
+    if (Buffer.isBuffer(s)) data = s;
+    else if (s && s.path && typeof s.path == "string" && fs.existsSync(s.path)) {
+        try { s.destroy && s.destroy(); } catch (e) { }
+        data = fs.readFileSync(s.path); name = path.basename(s.path);
+    } else {
+        const chunks = [];
+        for await (const c of s) chunks.push(Buffer.from(c));
+        data = Buffer.concat(chunks);
+        // axios/http streams: name from the URL, type from the response header
+        const url = String((s && (s.responseUrl || (s.req && s.req.path) || s.path)) || "").split("?")[0];
+        if (path.extname(url)) name = path.basename(url);
+        const type = String((s && s.headers && s.headers["content-type"]) || "").split(";")[0].trim();
+        if (!path.extname(name) && EXT_OF_TYPE[type]) name = "file" + EXT_OF_TYPE[type];
+    }
+    if (!MIME[path.extname(name).toLowerCase()]) { const ext = sniffExt(data); if (ext) name = (path.basename(name, path.extname(name)) || "file") + ext; }
+    return { data, name: name || "file.bin" };
 }
 
-async function sendE2EE(msg, threadId, replyTo) {
+// make a fresh stream from data that was already read (for sending the normal way after an E2EE failure)
+function streamOf(file) {
+    const p = path.join(require("os").tmpdir(), `e2ee_${Date.now()}_${Math.floor(Math.random() * 1e6)}_${file.name}`);
+    fs.writeFileSync(p, file.data);
+    const s = fs.createReadStream(p);
+    s.on("close", () => fs.unlink(p, () => { }));
+    setTimeout(() => fs.unlink(p, () => { }), 10 * 60 * 1000).unref();   // in case the stream is never read
+    return s;
+}
+
+// state: filled in while sending, so a failed DM can be resent the normal way without repeating what arrived
+async function sendE2EE(msg, threadId, replyTo, state = {}) {
     const body = typeof msg === "string" ? msg : (msg && (msg.body || msg.emoji)) || "";
     const atts = msg && typeof msg === "object" && msg.attachment ? [].concat(msg.attachment).filter(Boolean) : [];
     const reply = replyTo && messages.get(String(replyTo));
@@ -95,24 +136,29 @@ async function sendE2EE(msg, threadId, replyTo) {
     let last = null;
     const isGroup = e2eeGroups.has(threadId);
     const to = isGroup ? e2eeGroups.get(threadId) : threadId;    // encrypted groups: send to the group JID
-    let textSent = false;
-    for (let i = 0; i < atts.length; i++) {
-        const { data, name } = await readStream(atts[i]);
+    state.body = body; state.textSent = false; state.sent = 0;
+    state.files = [];
+    for (const a of atts) state.files.push(await readStream(a));  // read everything first (streams can be read once)
+    for (let i = 0; i < state.files.length; i++) {
+        const { data, name } = state.files[i];
         const kind = KIND(name);
-        const input = { threadId: to, data, fileName: name, mimeType: MIME[path.extname(name).toLowerCase()], caption: i == 0 && body ? body : undefined, ...(i == 0 ? replyOpts : {}) };
+        // only photos and videos show a caption in Messenger; audio/files get the text as a separate message
+        const caption = i == 0 && body && (kind == "image" || kind == "video") ? body : undefined;
+        const input = { threadId: to, data, fileName: name, mimeType: MIME[path.extname(name).toLowerCase()], caption, ...(i == 0 ? replyOpts : {}) };
         try {
             last = await (kind == "image" ? client.sendImage(input) : kind == "video" ? client.sendVideo(input) : kind == "audio" ? client.sendAudio(input) : client.sendFile(input));
+            state.sent = i + 1;
+            if (caption) state.textSent = true;
         } catch (e) {
             if (!isGroup) throw e;
             // group media is our own addition to FME: if it fails, at least the text arrives
             log(`Group ${kind} send to ${to} failed: ${errText(e)}`);
-            if (i == 0) { last = await client.sendMessage({ threadId: to, text: body || `⚠️ Couldn't send the ${kind} in this encrypted group.`, ...replyOpts }); textSent = true; }
+            if (!state.textSent) { last = await client.sendMessage({ threadId: to, text: body || `⚠️ Couldn't send the ${kind} in this encrypted group.`, ...replyOpts }); state.textSent = true; }
             continue;
         }
-        // audio/video/file have no caption in Messenger: send the text separately
-        if (i == 0 && body && kind != "image" && !textSent) last = await client.sendMessage({ threadId: to, text: body });
+        if (i == 0 && body && !state.textSent) { last = await client.sendMessage({ threadId: to, text: body }); state.textSent = true; }
     }
-    if (!atts.length && body) last = await client.sendMessage({ threadId: to, text: String(body), ...replyOpts });
+    if (!atts.length && body) { last = await client.sendMessage({ threadId: to, text: String(body), ...replyOpts }); state.textSent = true; }
     const id = last && (last.messageId || last.messageID);
     if (id) remember(id, { threadId: to, senderJid: `${botID}.0@msgr`, fromBot: true });
     return { threadID: threadId, messageID: id, timestamp: (last && last.timestampMs) || Date.now() };
@@ -125,11 +171,30 @@ function wrapApi(api) {
     const origSend = api.sendMessage.bind(api);
     api.sendMessage = function (msg, threadID, cb, reply, isGroup) {
         const tid = String(threadID);
-        if (!connected || !client || !(e2eeChats.has(tid) || e2eeGroups.has(tid))) return origSend(msg, threadID, cb, reply, isGroup);
+        const group = e2eeGroups.has(tid);
+        // an encrypted group exists only on the encrypted connection: never send its number the normal way
+        if (group && (!connected || !client)) {
+            if (typeof cb === "string" && !reply) cb = undefined;
+            log(`Not connected: message to encrypted group ${tid} was not sent`);
+            const err = new Error("E2EE is not connected");
+            if (typeof cb === "function") { try { cb(err); } catch (e) { } return Promise.resolve(); }
+            return Promise.reject(err);
+        }
+        if (!connected || !client || !e2eeChats.has(tid) && !group) return origSend(msg, threadID, cb, reply, isGroup);
         if (typeof cb === "string" && !reply) { reply = cb; cb = undefined; }
-        const p = sendE2EE(msg, tid, reply).catch((e) => {
+        const state = {};
+        const p = sendE2EE(msg, tid, reply, state).catch((e) => {
+            if (group) { log(`Encrypted send to group ${tid} failed: ${errText(e)}`); throw e; }
             log(`Encrypted send to ${tid} failed (${errText(e)}), sending the normal way`);
-            return new Promise((res, rej) => origSend(msg, threadID, (err, info) => err ? rej(err) : res(info), reply, isGroup));
+            // resend only what didn't arrive, from the data already read (the original streams are used up)
+            let again = msg;
+            if (state.files) {
+                const rest = state.files.slice(state.sent || 0).map(streamOf);
+                again = { body: state.textSent ? "" : (state.body || "") };
+                if (rest.length) again.attachment = rest;
+                if (!again.body && !rest.length) return { threadID: tid };
+            }
+            return new Promise((res, rej) => origSend(again, threadID, (err, info) => err ? rej(err) : res(info), reply, isGroup));
         });
         if (typeof cb === "function") { p.then(d => cb(null, d), e => cb(e)); return p.catch(() => undefined); }
         return p;
