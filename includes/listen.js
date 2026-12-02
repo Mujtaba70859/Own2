@@ -284,8 +284,21 @@ module.exports = function ({ api, models }) {
         return false;
     };
 
+    // the same message may arrive twice (normal library + encrypted connection): handle it once
+    const recent = new Map();
+    const duplicate = (event) => {
+        if (event.type != "message" && event.type != "message_reply") return false;
+        const now = Date.now(), k = `${event.threadID}|${event.senderID}|${event.body}`;
+        for (const [key, v] of recent) if (now - v.t > 20000) recent.delete(key);
+        const seen = recent.get(k);
+        if (seen && seen.e2ee != !!event.isE2EE) return true;
+        recent.set(k, { t: now, e2ee: !!event.isE2EE });
+        return false;
+    };
+
     return (event) => {
         if (lockedOut(event)) return;
+        if (duplicate(event)) return;
         switch (event.type) {
           case "message":
           case "message_reply":

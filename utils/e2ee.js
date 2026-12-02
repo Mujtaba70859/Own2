@@ -4,7 +4,9 @@
 // encrypted "device" of the bot account, using the bot's OWN login (no second login).
 // - incoming encrypted inbox messages are turned into normal bot events (commands, inbox AI chat work)
 // - replies to those chats go back through the encrypted connection (text, photos, videos, audio, files)
-// Groups keep using the normal library.
+// - encrypted (🔒) GROUPS work too: messages become normal group events (threadID = the group number);
+//   replies are text only, because FME can't send photos/videos/audio to encrypted groups yet.
+// Normal (not encrypted) groups keep using the normal library.
 // Turn on/off: config.json -> "e2ee": true / false
 //
 // The device identity (fme keys) must survive restarts, otherwise a new device is registered every time.
@@ -26,6 +28,10 @@ let client = null;
 let connected = false;
 let botID = "";
 const e2eeChats = new Set();          // user IDs whose inbox chat is encrypted (they wrote to us over E2EE)
+// Encrypted groups: FME gives them as "<number>@g.us". The bot itself uses only the number as threadID
+// (so approval, thread settings etc. work as usual); replies to that number go back to the group JID.
+const e2eeGroups = new Map();         // group number -> group JID
+const groupNumber = (jid) => String(jid).split("@")[0].split(".")[0];
 const messages = new Map();           // E2EE message ID -> { threadId, senderJid } (for replies/reactions)
 function remember(id, info) {
     messages.set(String(id), info);
@@ -86,6 +92,16 @@ async function sendE2EE(msg, threadId, replyTo) {
     const reply = replyTo && messages.get(String(replyTo));
     const replyOpts = reply ? { replyToMessageId: String(replyTo), replyToSenderJid: reply.senderJid } : {};
     let last = null;
+    if (e2eeGroups.has(threadId)) {
+        // FME can't send photos/videos/audio to encrypted groups yet: send the text only
+        const jid = e2eeGroups.get(threadId);
+        for (const a of atts) { try { a && a.destroy && a.destroy(); } catch (e) { } }
+        const text = String(body || "") || (atts.length ? "⚠️ Photos, videos and audio can't be sent in this encrypted group yet." : "");
+        if (text) last = await client.sendMessage({ threadId: jid, text, ...replyOpts });
+        const id = last && (last.messageId || last.messageID);
+        if (id) remember(id, { threadId: jid, senderJid: `${botID}.0@msgr`, fromBot: true });
+        return { threadID: threadId, messageID: id, timestamp: (last && last.timestampMs) || Date.now() };
+    }
     for (let i = 0; i < atts.length; i++) {
         const { data, name } = await readStream(atts[i]);
         const kind = KIND(name);
@@ -107,7 +123,7 @@ function wrapApi(api) {
     const origSend = api.sendMessage.bind(api);
     api.sendMessage = function (msg, threadID, cb, reply, isGroup) {
         const tid = String(threadID);
-        if (!connected || !client || !e2eeChats.has(tid)) return origSend(msg, threadID, cb, reply, isGroup);
+        if (!connected || !client || !(e2eeChats.has(tid) || e2eeGroups.has(tid))) return origSend(msg, threadID, cb, reply, isGroup);
         if (typeof cb === "string" && !reply) { reply = cb; cb = undefined; }
         const p = sendE2EE(msg, tid, reply).catch((e) => {
             log(`Encrypted send to ${tid} failed (${errText(e)}), sending the normal way`);
@@ -126,11 +142,11 @@ function wrapApi(api) {
 function toBotEvent(d) {
     const event = {
         type: d.replyTo ? "message_reply" : "message",
-        threadID: String(d.threadId),
+        threadID: d.isGroup ? groupNumber(d.threadId) : String(d.threadId),
         senderID: String(d.senderId),
         messageID: String(d.id),
         body: d.text || "",
-        isGroup: false,
+        isGroup: !!d.isGroup,
         mentions: {},
         attachments: [],
         timestamp: d.timestampMs || Date.now(),
@@ -147,10 +163,14 @@ function handleEvent(ev, dispatch) {
     if (ev.type === "error") return log(`Error: ${ev.data && ev.data.message}`);
     if (ev.type !== "e2ee_message") return;
     const d = ev.data || {};
-    if (d.isGroup || !d.id || !d.threadId) return;                 // groups: the normal library handles them
+    if (!d.id || !d.threadId) return;
     if (String(d.senderId) === botID) return;                      // our own messages
     if (!["text", "image", "video", "audio", "document", "sticker"].includes(d.kind)) return;
-    e2eeChats.add(String(d.threadId));
+    if (d.isGroup) {
+        const num = groupNumber(d.threadId);
+        if (!e2eeGroups.has(num)) log(`Encrypted group ${d.threadId} -> thread ${num}`);
+        e2eeGroups.set(num, String(d.threadId));
+    } else e2eeChats.add(String(d.threadId));
     remember(d.id, { threadId: String(d.threadId), senderJid: d.senderJid });
     if (!d.text) return;                                           // media without text: nothing for commands to read
     try { dispatch(toBotEvent(d)); } catch (e) { log(`Could not handle a message: ${errText(e)}`); }
