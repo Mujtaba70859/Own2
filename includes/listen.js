@@ -296,7 +296,17 @@ module.exports = function ({ api, models }) {
         return false;
     };
 
+    // tell the Messenger library which chats are groups, so replies are sent the right way
+    const learnThreadType = (event) => {
+        const F = global.Fca, tid = event && event.threadID != null ? String(event.threadID) : "";
+        if (!F || !tid || event.isE2EE || typeof event.isGroup != "boolean") return;
+        const [add, other] = event.isGroup ? [F.isThread, F.isUser] : [F.isUser, F.isThread];
+        if (!add.includes(tid)) add.push(tid);
+        const i = other.indexOf(tid); if (i != -1) other.splice(i, 1);
+    };
+
     return (event) => {
+        learnThreadType(event);
         if (lockedOut(event)) return;
         if (duplicate(event)) return;
         switch (event.type) {

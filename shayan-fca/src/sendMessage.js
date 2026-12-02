@@ -162,19 +162,17 @@ module.exports = function (defaultFuncs, api, ctx) {
 //Full Fix sendMessage
   if (utils.getType(threadID) === "Array") sendContent(form, threadID, false, messageAndOTID, callback);
     else {
-      var THREADFIX = "ThreadID".replace("ThreadID",threadID); // i cũng đôn nâu
-        if (THREADFIX.length <= 15 || global.Fca.isUser.includes(threadID)) sendContent(form, threadID, !isGroup, messageAndOTID, callback);
-        else if (THREADFIX.length >= 15 && THREADFIX.indexOf(1) != 0 || global.Fca.isThread.includes(threadID)) sendContent(form, threadID, threadID.length === 15, messageAndOTID, callback);
-        else {
-          if (global.Fca.Data.event.isGroup) {
-            sendContent(form, threadID, threadID.length === 15, messageAndOTID, callback);
-            global.Fca.isThread.push(threadID);
-          } 
-          else {
-            sendContent(form, threadID, !isGroup, messageAndOTID, callback);
-            global.Fca.isUser.push(threadID);
-        }
-      }
+      // Group or private chat? The old guess sent 16-digit group IDs starting with "1" (and 15-digit
+      // group IDs) as private chats, so Facebook refused them (error 1545012). Now:
+      // 1) the caller's isGroup, 2) what incoming messages told us (includes/listen.js fills
+      // global.Fca.isThread / isUser), 3) user IDs are at most 15 digits, so 16+ digits = group.
+      const id = String(threadID);
+      let single;
+      if (isGroup === true || isGroup === false) single = !isGroup;
+      else if (global.Fca.isThread.includes(id)) single = false;
+      else if (global.Fca.isUser.includes(id)) single = true;
+      else single = id.length <= 15;
+      sendContent(form, threadID, single, messageAndOTID, callback);
     }
   }
   
