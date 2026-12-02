@@ -43,3 +43,4 @@ Modified (2026-12-03): when a message can't be decrypted because our saved devic
 (upstream did not retry on this error, so encrypted inbox chats stayed broken).
 Modified (2026-12-03): uploadPreKeys keeps the current signed prekey instead of making a new one on
 every upload (a new one is made only when the old one was lost), so a restored device keeps matching the server.
+On recovery, new one-time prekey ids skip ahead by 1000 so they don't clash with prekeys the server still has.

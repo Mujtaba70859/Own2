@@ -65,7 +65,7 @@ function saveDevice() {
     if (!key() || !fs.existsSync(DEVICE)) return;
     try {
         fs.writeFileSync(DEVICE_ENC, encrypt(fs.readFileSync(DEVICE)));
-        require("./gitsave.js").save([DEVICE_ENC], "Update E2EE device", 60 * 1000); // save soon: a lost key breaks inbox decryption
+        require("./gitsave.js").save([DEVICE_ENC], "Update E2EE device", 10 * 1000); // save soon: a lost key breaks inbox decryption
     } catch (e) { log(`Could not save the device: ${errText(e)}`); }
 }
 
@@ -225,7 +225,7 @@ function toBotEvent(d) {
 
 function handleEvent(ev, dispatch) {
     if (!ev || !ev.type) return;
-    if (ev.type === "e2ee_connected") { connected = true; return log("Connected: encrypted inbox chats are on"); }
+    if (ev.type === "e2ee_connected") { if (connected) return; connected = true; return log("Connected: encrypted inbox chats are on"); }
     if (ev.type === "disconnected") { if (connected) log("Disconnected"); connected = false; return scheduleReconnect(); }
     if (ev.type === "error") return log(`Error: ${ev.data && ev.data.message}`);
     if (ev.type !== "e2ee_message") return;
@@ -268,7 +268,7 @@ async function start(api, dispatch) {
         connected = true;
         log("Started");
         saveDevice();
-        fs.watchFile(DEVICE, { interval: 60 * 1000 }, saveDevice); // keys change over time: keep the saved copy fresh
+        fs.watchFile(DEVICE, { interval: 5 * 1000 }, saveDevice); // keys change over time: keep the saved copy fresh
     } catch (e) {
         log(`Could not start: ${errText(e)}`);
         scheduleReconnect();

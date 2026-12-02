@@ -27,6 +27,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # newest commit (the stopped run may have just saved the E2EE device)
 
       - name: Use Node.js 20
         uses: actions/setup-node@v4

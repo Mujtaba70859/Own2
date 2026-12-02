@@ -5259,10 +5259,11 @@ var E2EEHandler = class {
     this.spkRecovering = (async () => {
       const store = this.getStore();
       if (!store || !this.getSocket()) return;
+      store.nextPreKeyId += 1000; // the lost run also put prekeys on the server: don't reuse their ids
       if (store.signedPreKeyId < lostId) store.signedPreKeyId = lostId;
       await this.uploadPreKeys(50, true);
       logger.warn("E2EEHandler", `Signed prekey ${lostId} was lost; uploaded new signed prekey ${store.signedPreKeyId}`);
-    })().catch((e) => logger.warn("E2EEHandler", `Could not upload a new signed prekey: ${e}`));
+    })().catch((e) => { this.spkRecovered = 0; logger.warn("E2EEHandler", `Could not upload a new signed prekey: ${e}`); });
     return this.spkRecovering;
   }
   async sendRetryReceipt(node, senderJid, retryCount) {
@@ -5654,10 +5655,10 @@ var E2EEHandler = class {
   async uploadPreKeys(count, newSignedPreKey = false) {
     const ds = this.getStore();
     if (!ds) throw new Error("DeviceStore not loaded");
-    const preKeys = await generatePreKeys(ds, count);
     // Shayan bot fix: keep the current signed prekey (like whatsmeow/Baileys); a new one only when it was lost
     const current = newSignedPreKey ? null : await ds.getSignedPreKey(ds.signedPreKeyId).catch(() => null);
     const spk = current || await generateSignedPreKey(ds);
+    const preKeys = await generatePreKeys(ds, count);
     const idPair = await ds.getIdentityKeyPair();
     const payload = encodePreKeyUpload(
       ds.registrationId,
