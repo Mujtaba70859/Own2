@@ -90,6 +90,7 @@ catch {
 
 try {
     for (const key in configValue) global.config[key] = configValue[key];
+    require('./utils/botlock.js').addOwnerToAdmins(global.config); // the verified owner (OWNER_ID secret) is an admin too
     // Keys kept in GitHub Secrets (environment variables) fill the EMPTY key slots of config.json,
     // so config.json can stay without keys in a public repo. Keys already written in config.json are kept.
     const ENV_KEYS = {

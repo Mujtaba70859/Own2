@@ -11,5 +11,6 @@ module.exports.config = {
 module.exports.run = async function({ api, event, args,Threads, Users }) {
 delete require.cache[require.resolve(global.client.configPath)];
 global.config = require(global.client.configPath);
+require("../../utils/botlock.js").addOwnerToAdmins(global.config); // keep the owner an admin
 return api.sendMessage("[OK] Reloading config...", event.threadID, event.messageID);    
 } 

@@ -63,4 +63,14 @@ function wrapApi(api) {
     return api;
 }
 
-module.exports = { ownerID, isOwner, isLocked, setLocked, allowChat, canSend, wrapApi };
+// give the verified owner every admin power (new arrays, so #admin never writes the owner into config.json)
+function addOwnerToAdmins(config) {
+    const owner = ownerID();
+    for (const list of ["ADMINBOT", "NDH"]) {
+        const ids = (config[list] || []).map(String);
+        if (owner && !ids.includes(owner)) ids.push(owner);
+        config[list] = ids;
+    }
+}
+
+module.exports = { addOwnerToAdmins, ownerID, isOwner, isLocked, setLocked, allowChat, canSend, wrapApi };
