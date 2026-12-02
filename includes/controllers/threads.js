@@ -41,7 +41,7 @@ module.exports = function ({ models, api }) {
 	async function setData(threadID, options = {}) {
 		if (typeof options != 'object' && !Array.isArray(options)) throw global.getText("threads", "needObject");
 		try {
-			(await Threads.findOne({ where: { threadID } })).update(options);
+			await (await Threads.findOne({ where: { threadID } })).update(options);
 			return true;
 		} catch (error) { 
 			try{

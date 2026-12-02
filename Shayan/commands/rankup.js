@@ -17,7 +17,7 @@ module.exports.handleEvent = async function({ api, event, Currencies, Users, get
   const { loadImage, createCanvas } = require("canvas");
   const fs = global.nodemodule["fs-extra"];
   const axios = global.nodemodule["axios"];
-  let pathImg = __dirname + "/noprefix/rankup/rankup.png";
+  let pathImg = __dirname + `/noprefix/rankup/rankup_${event.senderID}_${Date.now()}.png`; // own file per level-up
   let pathAvt1 = __dirname + "/cache/avtmot.png";
   var id1 = event.senderID;
   
@@ -86,7 +86,7 @@ module.exports.handleEvent = async function({ api, event, Currencies, Users, get
     const imageBuffer = canvas.toBuffer();
     fs.writeFileSync(pathImg, imageBuffer);
     fs.removeSync(pathAvt1);
-		api.sendMessage({body: messsage, mentions: [{ tag: name, id: senderID }], attachment: fs.createReadStream(pathImg) }, event.threadID, () => fs.unlinkSync(pathImg));
+		api.sendMessage({body: messsage, mentions: [{ tag: name, id: senderID }], attachment: fs.createReadStream(pathImg) }, event.threadID, () => fs.unlink(pathImg, () => {}));
     
 }
 

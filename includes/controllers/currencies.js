@@ -30,7 +30,7 @@ module.exports = function ({ models }) {
 	async function setData(userID, options = {}) {
 		if (typeof options != 'object' && !Array.isArray(options)) throw global.getText("currencies", "needObject");
 		try {
-			(await Currencies.findOne({ where: { userID } })).update(options);
+			await (await Currencies.findOne({ where: { userID } })).update(options);
 			return true;
 		} 
 		catch (error) {

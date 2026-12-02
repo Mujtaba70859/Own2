@@ -24,6 +24,8 @@ async function flush() {
         "commit", "-m", message, "--", ...files]);
     if (commit.error && !/nothing to commit|no changes added/i.test(commit.out)) return console.log("[ SAVE ] git commit failed: " + commit.out.trim());
     if (commit.error) return; // nothing changed
+    // the open SQLite database must not be stashed/rewritten by the pull, or every later write fails
+    await git(["update-index", "--skip-worktree", "--", "includes/data.sqlite"]);
     await git(["pull", "--rebase", "--autostash", "origin", branch]);
     const push = await git(["push", "origin", "HEAD:" + branch]);
     console.log(push.error ? "[ SAVE ] Could not save data to GitHub: " + push.out.trim() : `[ SAVE ] Saved to GitHub: ${files.join(", ")}`);

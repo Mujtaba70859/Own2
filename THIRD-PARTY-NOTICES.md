@@ -41,3 +41,5 @@ audio and files can be sent to encrypted groups (upstream 0.1.8 threw "E2EE grou
 Modified (2026-12-03): when a message can't be decrypted because our saved device lost a signed prekey
 ("SignedPreKey N not found"), the handler uploads a new signed prekey and sends a retry receipt
 (upstream did not retry on this error, so encrypted inbox chats stayed broken).
+Modified (2026-12-03): uploadPreKeys keeps the current signed prekey instead of making a new one on
+every upload (a new one is made only when the old one was lost), so a restored device keeps matching the server.

@@ -48,7 +48,7 @@ module.exports = function ({ models, api }) {
 	async function setData(userID, options = {}) {
 		if (typeof options != 'object' && !Array.isArray(options)) throw global.getText("users", "needObject");
 		try {
-			(await Users.findOne({ where: { userID } })).update(options);
+			await (await Users.findOne({ where: { userID } })).update(options);
 			return true;
 		}
 		catch (error) {

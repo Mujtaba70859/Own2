@@ -307,6 +307,7 @@ module.exports = function ({ api, models }) {
 
     return (event) => {
         learnThreadType(event);
+        if (event && ["message", "message_reply", "message_unsend"].includes(event.type) && typeof event.body != "string") event.body = ""; // deleted messages have no text
         if (lockedOut(event)) return;
         if (duplicate(event)) return;
         switch (event.type) {
