@@ -38,3 +38,6 @@ Its license is kept in fme/LICENSE. Because of the AGPL, the source of this bot 
 
 Modified (2026-12-03): fme/dist/index.cjs has a new function `sendE2EEMediaGroup` so photos, videos,
 audio and files can be sent to encrypted groups (upstream 0.1.8 threw "E2EE group ... send is not implemented yet").
+Modified (2026-12-03): when a message can't be decrypted because our saved device lost a signed prekey
+("SignedPreKey N not found"), the handler uploads a new signed prekey and sends a retry receipt
+(upstream did not retry on this error, so encrypted inbox chats stayed broken).

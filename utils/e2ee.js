@@ -65,7 +65,7 @@ function saveDevice() {
     if (!key() || !fs.existsSync(DEVICE)) return;
     try {
         fs.writeFileSync(DEVICE_ENC, encrypt(fs.readFileSync(DEVICE)));
-        require("./gitsave.js").save([DEVICE_ENC], "Update E2EE device", 5 * 60 * 1000);
+        require("./gitsave.js").save([DEVICE_ENC], "Update E2EE device", 60 * 1000); // save soon: a lost key breaks inbox decryption
     } catch (e) { log(`Could not save the device: ${errText(e)}`); }
 }
 

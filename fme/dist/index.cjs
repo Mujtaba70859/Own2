@@ -5232,7 +5232,9 @@ var E2EEHandler = class {
     const messageId = node.attrs.id;
     if (!messageId) return;
     const message = err instanceof Error ? err.message : String(err ?? "");
-    const retryable = /missing sender key state|No session|decrypt|invalid|unavailable/i.test(message);
+    const lostSpk = /SignedPreKey (\d+) not found/i.exec(message);
+    if (lostSpk) await this.recoverSignedPreKey(Number(lostSpk[1]));
+    const retryable = /missing sender key state|No session|decrypt|invalid|unavailable|not found/i.test(message);
     if (!retryable) return;
     const key = `${chatJid}:${senderJid}:${messageId}`;
     const count = (this.retryReceipts.get(key) ?? 0) + 1;
@@ -5247,6 +5249,21 @@ var E2EEHandler = class {
     } catch (retryErr) {
       logger.warn("E2EEHandler", `Failed to send retry receipt for ${messageId}: ${retryErr}`);
     }
+  }
+  // Shayan bot fix: the server still hands out a signed prekey that our saved device no longer has
+  // (e.g. a run was stopped before the device was saved). Upload a fresh signed prekey + prekeys once,
+  // with an id above the lost one, so new sessions (and the retry receipt below) use keys we have.
+  async recoverSignedPreKey(lostId) {
+    if (this.spkRecovered >= lostId) return this.spkRecovering;
+    this.spkRecovered = lostId;
+    this.spkRecovering = (async () => {
+      const store = this.getStore();
+      if (!store || !this.getSocket()) return;
+      if (store.signedPreKeyId < lostId) store.signedPreKeyId = lostId;
+      await this.uploadPreKeys(50);
+      logger.warn("E2EEHandler", `Signed prekey ${lostId} was lost; uploaded new signed prekey ${store.signedPreKeyId}`);
+    })().catch((e) => logger.warn("E2EEHandler", `Could not upload a new signed prekey: ${e}`));
+    return this.spkRecovering;
   }
   async sendRetryReceipt(node, senderJid, retryCount) {
     const socket = this.getSocket();
