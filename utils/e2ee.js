@@ -5,7 +5,8 @@
 // - incoming encrypted inbox messages are turned into normal bot events (commands, inbox AI chat work)
 // - replies to those chats go back through the encrypted connection (text, photos, videos, audio, files)
 // - encrypted (🔒) GROUPS work too: messages become normal group events (threadID = the group number);
-//   replies are text only, because FME can't send photos/videos/audio to encrypted groups yet.
+//   replies go back to the group JID: text, and photos/videos/audio/files through sendE2EEMediaGroup
+//   (our own addition in fme/dist/index.cjs; upstream FME had no group media). If media fails, the text is sent.
 // Normal (not encrypted) groups keep using the normal library.
 // Turn on/off: config.json -> "e2ee": true / false
 //
@@ -92,27 +93,28 @@ async function sendE2EE(msg, threadId, replyTo) {
     const reply = replyTo && messages.get(String(replyTo));
     const replyOpts = reply ? { replyToMessageId: String(replyTo), replyToSenderJid: reply.senderJid } : {};
     let last = null;
-    if (e2eeGroups.has(threadId)) {
-        // FME can't send photos/videos/audio to encrypted groups yet: send the text only
-        const jid = e2eeGroups.get(threadId);
-        for (const a of atts) { try { a && a.destroy && a.destroy(); } catch (e) { } }
-        const text = String(body || "") || (atts.length ? "⚠️ Photos, videos and audio can't be sent in this encrypted group yet." : "");
-        if (text) last = await client.sendMessage({ threadId: jid, text, ...replyOpts });
-        const id = last && (last.messageId || last.messageID);
-        if (id) remember(id, { threadId: jid, senderJid: `${botID}.0@msgr`, fromBot: true });
-        return { threadID: threadId, messageID: id, timestamp: (last && last.timestampMs) || Date.now() };
-    }
+    const isGroup = e2eeGroups.has(threadId);
+    const to = isGroup ? e2eeGroups.get(threadId) : threadId;    // encrypted groups: send to the group JID
+    let textSent = false;
     for (let i = 0; i < atts.length; i++) {
         const { data, name } = await readStream(atts[i]);
         const kind = KIND(name);
-        const input = { threadId, data, fileName: name, mimeType: MIME[path.extname(name).toLowerCase()], caption: i == 0 && body ? body : undefined, ...(i == 0 ? replyOpts : {}) };
-        last = await (kind == "image" ? client.sendImage(input) : kind == "video" ? client.sendVideo(input) : kind == "audio" ? client.sendAudio(input) : client.sendFile(input));
+        const input = { threadId: to, data, fileName: name, mimeType: MIME[path.extname(name).toLowerCase()], caption: i == 0 && body ? body : undefined, ...(i == 0 ? replyOpts : {}) };
+        try {
+            last = await (kind == "image" ? client.sendImage(input) : kind == "video" ? client.sendVideo(input) : kind == "audio" ? client.sendAudio(input) : client.sendFile(input));
+        } catch (e) {
+            if (!isGroup) throw e;
+            // group media is our own addition to FME: if it fails, at least the text arrives
+            log(`Group ${kind} send to ${to} failed: ${errText(e)}`);
+            if (i == 0) { last = await client.sendMessage({ threadId: to, text: body || `⚠️ Couldn't send the ${kind} in this encrypted group.`, ...replyOpts }); textSent = true; }
+            continue;
+        }
         // audio/video/file have no caption in Messenger: send the text separately
-        if (i == 0 && body && kind != "image") last = await client.sendMessage({ threadId, text: body });
+        if (i == 0 && body && kind != "image" && !textSent) last = await client.sendMessage({ threadId: to, text: body });
     }
-    if (!atts.length && body) last = await client.sendMessage({ threadId, text: String(body), ...replyOpts });
+    if (!atts.length && body) last = await client.sendMessage({ threadId: to, text: String(body), ...replyOpts });
     const id = last && (last.messageId || last.messageID);
-    if (id) remember(id, { threadId, senderJid: `${botID}.0@msgr`, fromBot: true });
+    if (id) remember(id, { threadId: to, senderJid: `${botID}.0@msgr`, fromBot: true });
     return { threadID: threadId, messageID: id, timestamp: (last && last.timestampMs) || Date.now() };
 }
 

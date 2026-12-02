@@ -35,3 +35,6 @@ Its own MIT license is kept in shayan-fca/LICENSE.
 
 AGPL-3.0-or-later, by HerokeyVN: https://github.com/HerokeyVN/FB-Messenger-E2EE
 Its license is kept in fme/LICENSE. Because of the AGPL, the source of this bot is kept public.
+
+Modified (2026-12-03): fme/dist/index.cjs has a new function `sendE2EEMediaGroup` so photos, videos,
+audio and files can be sent to encrypted groups (upstream 0.1.8 threw "E2EE group ... send is not implemented yet").

@@ -1243,10 +1243,80 @@ function inferMediaType(fileName, mimeType) {
   if (["mp3", "ogg", "aac", "flac", "wav", "m4a", "opus"].includes(ext)) return "audio";
   return "document";
 }
+// Shayan bot addition (not in upstream fb-messenger-e2ee 0.1.8): send a photo/video/audio/file to an
+// encrypted group. Same media upload as sendE2EEMediaDM, same group fanout as sendE2EEGroupTextAction,
+// using encryptGroupMessageApplication (the group encryption upstream uses for edits/revokes).
+async function sendE2EEMediaGroup(ctx, input, mediaType, buildMessage) {
+  const e2eeSocket = ctx.requireE2EESocket();
+  const e2eeClient = ctx.e2eeService.getClient();
+  const selfJid = ctx.getSelfE2EEJid();
+  const groupJid = input.threadId;
+  const messageId = String(BigInt(Math.floor(Math.random() * 1e15)));
+  const uploadConfig = await ctx.getMediaUploadConfig();
+  const defaultMime = mediaType === "image" ? "image/png" : mediaType === "video" ? "video/mp4" : mediaType === "audio" ? "audio/ogg" : "application/octet-stream";
+  const media = await e2eeClient.encryptAndUploadMedia(
+    uploadConfig,
+    input.data,
+    mediaType,
+    input.mimeType || defaultMime,
+    async () => ctx.refreshMediaUploadConfig()
+  );
+  const consumerApp = buildMessage(media.mediaFields);
+  const { messageApp, frankingTag } = e2eeClient.buildMessageApplication(
+    consumerApp,
+    input.replyToMessageId && input.replyToSenderJid ? {
+      messageId: input.replyToMessageId,
+      chatJid: groupJid,
+      senderJid: input.replyToSenderJid
+    } : void 0
+  );
+  const memberJids = await ctx.e2eeHandler.getGroupParticipants(groupJid);
+  const deviceUsers = uniqueJids([...memberJids, toBareMessengerJid(selfJid)]);
+  const deviceJids = uniqueJids(await ctx.e2eeHandler.getDeviceList(deviceUsers)).filter((jid) => !sameMessengerDevice(jid, selfJid));
+  const result = await e2eeClient.encryptGroupMessageApplication(groupJid, selfJid, messageApp, messageId);
+  const participantNodes = [];
+  for (const deviceJid of deviceJids) {
+    try {
+      if (!await e2eeClient.hasSession(deviceJid)) {
+        const bundle = await ctx.e2eeHandler.getPreKeyBundle(deviceJid);
+        await e2eeClient.establishSession(deviceJid, bundle);
+      }
+      const payload = sameMessengerUser(deviceJid, selfJid) ? result.selfDevicePayload : result.devicePayload;
+      const skdmEnc = await e2eeClient.encryptDevicePayload(deviceJid, selfJid, payload);
+      participantNodes.push(encodeNode("to", { jid: deviceJid }, [
+        encodeNode("enc", { v: "3", type: skdmEnc.type }, skdmEnc.ciphertext)
+      ]));
+    } catch (err) {
+      logger.error("sendMediaGroup", `Failed to distribute SKDM to ${deviceJid}:`, err);
+    }
+  }
+  const phash = buildParticipantListHash(deviceJids);
+  const msgNode = encodeNode("message", { to: groupJid, type: "text", id: messageId, phash }, [
+    encodeNode("participants", {}, participantNodes),
+    encodeNode("franking", {}, [encodeNode("franking_tag", {}, frankingTag)]),
+    encodeNode("trace", {}, [
+      encodeNode("request_id", {}, import_node_buffer.Buffer.from((0, import_node_crypto6.randomUUID)().replace(/-/g, ""), "hex"))
+    ]),
+    encodeNode("enc", { v: "3", type: "skmsg" }, result.groupCiphertext)
+  ]);
+  await e2eeSocket.sendFrame(marshal(msgNode));
+  ctx.outgoingE2EECache.remember({
+    kind: "group",
+    chatJid: groupJid,
+    messageId,
+    messageType: mediaType,
+    messageApp,
+    frankingTag,
+    createdAtMs: now()
+  });
+  logger.info("sendMediaGroup", `E2EE group ${mediaType} sent to ${groupJid} with ${participantNodes.length} devices`);
+  return { messageId, timestampMs: now(), directPath: media.directPath };
+}
 async function sendE2EEMediaDM(ctx, input, mediaType, buildMessage) {
   const e2eeSocket = ctx.requireE2EESocket();
   if (input.threadId.includes("@g.us") || input.threadId.includes(".g.")) {
-    throw new Error(`E2EE group ${mediaType} send is not implemented yet`);
+    // Shayan bot addition: media to encrypted groups (upload like a DM, encrypt like a group text)
+    return sendE2EEMediaGroup(ctx, input, mediaType, buildMessage);
   }
   const e2eeClient = ctx.e2eeService.getClient();
   const selfJid = ctx.getSelfE2EEJid();
