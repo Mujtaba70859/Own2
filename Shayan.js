@@ -161,6 +161,8 @@ function onBot({ models: botModel }) {
         try { require('./utils/e2ee.js').wrapApi(loginApiData); } catch (e) { logger(`E2EE: ${e.message}`, '[ E2EE ]'); }
         // human-like sending (typing delay, per-chat gap, messages-per-minute limit): utils/safety.js
         require('./utils/safety.js').wrapApi(loginApiData);
+        // owner lock (#botlock): while locked nothing is sent except to the owner: utils/botlock.js
+        require('./utils/botlock.js').wrapApi(loginApiData);
         writeFileSync(appStateFile, JSON.stringify(loginApiData.getAppState(), null, '\x09'))
         global.client.api = loginApiData
         global.config.version = '1.2.14'

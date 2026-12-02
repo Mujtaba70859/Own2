@@ -13,7 +13,8 @@ module.exports.config = {
 // The old "#user ban" lived only in the database, which GitHub resets on every restart.
 const store = require("../../utils/store.js");
 const load = () => store.load("blocked", {});
-const isAdmin = (id) => (global.config.ADMINBOT || []).map(String).includes(String(id));
+// bot admins and the owner (utils/botlock.js) can never be blocked
+const isAdmin = (id) => (global.config.ADMINBOT || []).map(String).includes(String(id)) || require("../../utils/botlock.js").isOwner(id);
 
 // put the saved blocks into the bot's ban list (called when the bot starts and after each change)
 function applySaved() {

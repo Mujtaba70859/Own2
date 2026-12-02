@@ -271,10 +271,21 @@ module.exports = function ({ api, models }) {
     // someone blocked with #block: ignore everything from them (bot admins can never be blocked)
     const isBlocked = (id) => {
         const b = global.data.userBanned.get(String(id));
-        return !!(b && b.silent) && !(global.config.ADMINBOT || []).map(String).includes(String(id));
+        return !!(b && b.silent) && !(global.config.ADMINBOT || []).map(String).includes(String(id)) && !require("../utils/botlock.js").isOwner(id);
+    };
+
+    // owner lock (#botlock on): ignore everyone except the owner; the owner's chat may get answers
+    const lock = require("../utils/botlock.js");
+    const lockedOut = (event) => {
+        if (!lock.isLocked()) return false;
+        const who = event.senderID || event.userID || event.author;
+        if (!lock.isOwner(who)) return true;
+        if (event.threadID) lock.allowChat(event.threadID);
+        return false;
     };
 
     return (event) => {
+        if (lockedOut(event)) return;
         switch (event.type) {
           case "message":
           case "message_reply":

@@ -1,0 +1,48 @@
+// Owner lock: the bot OWNER (OWNER_ID secret / env variable, or config.json "OWNER") can lock the whole bot
+// with "#botlock on". While locked the bot ignores everyone except the owner and sends nothing by itself
+// (no replies, no reminders, no auto messages). "#botlock off" unlocks it.
+// The state is saved in Shayan/commands/data/botlock.json (kept on GitHub), so a restart doesn't unlock it.
+// Bot admins keep all their normal powers; only this lock is owner-only.
+const store = require("./store.js");
+
+const ownerID = () => String(process.env.OWNER_ID || (global.config && global.config.OWNER) || "").trim();
+const isOwner = (id) => !!ownerID() && String(id) === ownerID();
+const state = () => store.load("botlock", { locked: false });
+const isLocked = () => !!state().locked;
+
+function setLocked(value, by) {
+    const s = state();
+    s.locked = !!value; s.by = String(by || ""); s.at = Date.now();
+    store.save("botlock", 300, 2000);
+}
+
+// while locked, the bot may still answer in a chat where the owner just wrote (for 2 minutes)
+const ownerChats = new Map();
+const allowChat = (threadID) => ownerChats.set(String(threadID), Date.now());
+function canSend(threadID) {
+    if (!isLocked()) return true;
+    const at = ownerChats.get(String(threadID));
+    return !!at && Date.now() - at < 2 * 60 * 1000;
+}
+
+// Outermost wrapper (installed after utils/safety.js): while locked, drop every message and reaction
+// except answers in a chat where the owner just wrote. Dropped sends resolve quietly (callback is not called).
+function wrapApi(api) {
+    if (!api || api.__lockWrapped) return api;
+    api.__lockWrapped = true;
+    const send = api.sendMessage.bind(api);
+    api.sendMessage = function (msg, threadID, ...rest) {
+        if (!canSend(threadID)) return Promise.resolve();
+        return send(msg, threadID, ...rest);
+    };
+    if (api.setMessageReaction) {
+        const react = api.setMessageReaction.bind(api);
+        api.setMessageReaction = function (...args) {
+            if (isLocked()) return Promise.resolve();
+            return react(...args);
+        };
+    }
+    return api;
+}
+
+module.exports = { ownerID, isOwner, isLocked, setLocked, allowChat, canSend, wrapApi };

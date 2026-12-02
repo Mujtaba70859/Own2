@@ -111,4 +111,6 @@ jobs:
           # key that encrypts the saved E2EE device file (Shayan/commands/data/e2ee-device.enc)
           E2EE_KEY: ${{ secrets.E2EE_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          # Facebook ID of the bot owner: only they can use #botlock (lock/unlock the whole bot)
+          OWNER_ID: ${{ secrets.OWNER_ID }}
         run: npm start
