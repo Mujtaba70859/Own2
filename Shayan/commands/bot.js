@@ -30,7 +30,7 @@ return api.sendMessage("Hmm....Shayan ki jan :))", threadID);
 }; 
 
 if ((event.body.toLowerCase() == "bot janu") || (event.body.toLowerCase() == "bot janu")) {
-return api.sendMessage("JoKeR, G Bot Ki Jan :)", threadID);
+return api.sendMessage("Tayyab Ka Bot, G Bot Ki Jan :)", threadID);
 };
 
 if ((event.body.toLowerCase() == "does bot love you") || (event.body.toLowerCase() == "bot loves you")) {
@@ -80,7 +80,7 @@ if ((event.body.toLowerCase() == "ye kesa bot ha") || (event.body.toLowerCase() 
 return api.sendMessage("️TO JannaM BoT He Hun NaW Main", threadID, messageID);
 };
 
-if ((event.body.toLowerCase() == "Joker jan") || (event.body.toLowerCase() == "joker")) {
+if ((event.body.toLowerCase() == "Joker jan") || (event.body.toLowerCase() == "joker") || (event.body.toLowerCase() == "tayyab ka bot")) {
 return api.sendMessage("️haN Ji Bolo🙄", threadID, messageID);
 };
 
