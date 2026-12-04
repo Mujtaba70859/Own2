@@ -65,10 +65,19 @@ async function circle(image) {
 module.exports.run = async function ({ event, api, args }) {    
   const fs = global.nodemodule["fs-extra"];
   const { threadID, messageID, senderID } = event;
-  const mention = Object.keys(event.mentions);
-  if (!mention[0]) return api.sendMessage("Kisi 1 ko mantion to kr tutiya 😅", threadID, messageID);
-  else {
-      const one = senderID, two = mention[0];
-      return makeImage({ one, two }).then(path => api.sendMessage({ body: "✧•❁𝐘𝐚𝐚𝐫❁•✧\n\n╔═══❖••° °••❖═══╗\n\n   𝐒𝐮𝐜𝐜𝐞𝐬𝐬𝐟𝐮𝐥 𝐏𝐚𝐢𝐫𝐢𝐧𝐠\n\n╚═══❖••° °••❖═══╝\n\n   ✶⊶⊷⊷❍⊶⊷⊷✶\n\n       👑𝐘𝐄 𝐋𝐄 𝐌𝐈𝐋 𝐆𝐘𝐀❤\n\n𝐓𝐄𝐑𝐀 𝐉𝐈𝐆𝐑𝐈 𝐘𝐀𝐑𝐑 🩷\n\n   ✶⊶⊷⊷❍⊶⊷⊷✶", attachment: fs.createReadStream(path) }, threadID, () => fs.unlinkSync(path), messageID));
+  // Kis ke saath pair banana hai: 1) mention  2) jis message ka reply kiya  3) inbox chat mein samne wala banda
+  // (encrypted chats mein mentions nahi aate, is liye 2 aur 3 zaroori hain)
+  const mention = Object.keys(event.mentions || {});
+  let two = mention[0];
+  if (!two && event.messageReply && event.messageReply.senderID && event.messageReply.senderID != senderID) two = event.messageReply.senderID;
+  if (!two && event.isGroup === false && String(threadID) != String(senderID)) two = String(threadID);
+  if (!two) return api.sendMessage("Kisi 1 ko mention kro ya uske message ka reply kr ke #yaar likho 😅", threadID, messageID);
+  const one = senderID;
+  try {
+      const path = await makeImage({ one, two });
+      return api.sendMessage({ body: "✧•❁𝐘𝐚𝐚𝐫❁•✧\n\n╔═══❖••° °••❖═══╗\n\n   𝐒𝐮𝐜𝐜𝐞𝐬𝐬𝐟𝐮𝐥 𝐏𝐚𝐢𝐫𝐢𝐧𝐠\n\n╚═══❖••° °••❖═══╝\n\n   ✶⊶⊷⊷❍⊶⊷⊷✶\n\n       👑𝐘𝐄 𝐋𝐄 𝐌𝐈𝐋 𝐆𝐘𝐀❤\n\n𝐓𝐄𝐑𝐀 𝐉𝐈𝐆𝐑𝐈 𝐘𝐀𝐑𝐑 🩷\n\n   ✶⊶⊷⊷❍⊶⊷⊷✶", attachment: fs.createReadStream(path) }, threadID, () => { try { fs.unlinkSync(path); } catch (e) {} }, messageID);
+  } catch (e) {
+      console.log("[yaar] image error:", e && e.message);
+      return api.sendMessage("⚠️ Picture nahi ban saki, thori der baad try karo.", threadID, messageID);
   }
     }

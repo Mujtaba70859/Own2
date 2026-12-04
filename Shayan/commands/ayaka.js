@@ -76,7 +76,6 @@ const fs = global.nodemodule["fs-extra"];
            "https://i.imgur.com/pvSpSEb.jpeg",
            "https://i.imgur.com/XUJdz0T.jpeg",
            "https://i.imgur.com/jad2M8w.jpeg",
-           "https://i.imgur.com/vbOsMtC.jpeg",
            "https://i.imgur.com/ZTtxhm8.jpeg",
            "https://i.imgur.com/8Qf8hLj.jpeg",
            "https://i.imgur.com/FXGMlHp.jpeg",
@@ -100,7 +99,6 @@ const fs = global.nodemodule["fs-extra"];
            "https://i.imgur.com/5nKPTdH.jpeg",
            "https://i.imgur.com/2DoiyZg.jpeg",
            "https://i.imgur.com/BDvYK5e.jpeg",
-           "https://i.imgur.com/JImr4HA.jpeg",
            "https://i.imgur.com/SDYcTdB.jpeg",
            "https://i.imgur.com/GH3rmiF.jpeg",
            "https://i.imgur.com/tUjsJk6.jpeg",
@@ -110,14 +108,12 @@ const fs = global.nodemodule["fs-extra"];
            "https://i.imgur.com/4qXII5h.jpeg",
            "https://i.imgur.com/wix18FM.jpeg",
            "https://i.imgur.com/h6JyuUd.jpeg",
-           "https://i.imgur.com/agZEIfN.jpeg",
            "https://i.imgur.com/qQJmQ7X.jpeg",
            "https://i.imgur.com/SJ7tHsd.jpeg",
            "https://i.imgur.com/IWsuHJN.jpeg",
            "https://i.imgur.com/PshaE6A.jpeg",
            "https://i.imgur.com/OvAjaUQ.jpeg",
            "https://i.imgur.com/CW4Id3o.jpeg",
-           "https://i.imgur.com/5SWTCJ4.jpeg",
   ];
   var max = Math.floor(Math.random() * 6);  
 var min = Math.floor(Math.random() * 2);

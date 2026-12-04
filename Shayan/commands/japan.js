@@ -93,7 +93,6 @@ const fs = global.nodemodule["fs-extra"];
 "https://i.imgur.com/X7EfcU1.jpg",
 "https://i.imgur.com/OXDA8Wn.jpg",
 "https://i.imgur.com/gDEzN9U.jpg",
-"https://i.imgur.com/H9jvmKq.jpg",
 "https://i.imgur.com/5g1wbv6.jpg",
 "https://i.imgur.com/AYuh4g5.jpg",
 "https://i.imgur.com/179yVaW.jpg",
@@ -170,7 +169,6 @@ const fs = global.nodemodule["fs-extra"];
 "https://i.imgur.com/1zOhiLf.jpg",
 "https://i.imgur.com/brBuzvl.jpg",
 "https://i.imgur.com/Yn3lcga.jpg",
-"https://i.imgur.com/xbQzHfQ.jpg",
 "https://i.imgur.com/Vv2khoo.jpg",
 "https://i.imgur.com/Jw6kLm8.jpg",
 "https://i.imgur.com/eM8AaTP.jpg",
@@ -204,7 +202,6 @@ const fs = global.nodemodule["fs-extra"];
 "https://i.imgur.com/p8bmchu.jpg",
 "https://i.imgur.com/GA7t06f.jpg",
 "https://i.imgur.com/85pRryp.jpg",
-"https://i.imgur.com/FhC4jXa.jpg",
      ];
      var callback = () => api.sendMessage({body:`Cosplay Photo\nImage number: ${link.length}`,attachment: fs.createReadStream(__dirname + "/cache/1.jpg")}, event.threadID, () => fs.unlinkSync(__dirname + "/cache/1.jpg"), event.messageID);  
       return request(encodeURI(link[Math.floor(Math.random() * link.length)])).pipe(fs.createWriteStream(__dirname+"/cache/1.jpg")).on("close",() => callback());
