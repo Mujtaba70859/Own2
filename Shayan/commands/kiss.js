@@ -68,12 +68,13 @@ module.exports.run = async function ({ event, api, args, Currencies }) {
     const hc = Math.floor(Math.random() * 101);
     const rd = Math.floor(Math.random() * 100000) + 100000;
     const { threadID, messageID, senderID } = event;
-    const mention = Object.keys(event.mentions);
-    var one = senderID, two = mention[0];
-  await Currencies.increaseMoney(event.senderID, parseInt(hc*rd));
-  
-  if (!two) return api.sendMessage("Please tag 1 person", threadID, messageID);
-  else {
-        return makeImage({ one, two }).then(path => api.sendMessage({ body: `[❤️] The level of affection between you and that person is: ${hc} %\n[❤️] The two of you are blessed by BOT: ${((hc)*rd)} $\n[❤️] Wish you happy 🍀`, attachment: fs.createReadStream(path)}, threadID, () => fs.unlinkSync(path), messageID));
-  }
+    var one = senderID, two = require(process.cwd() + "/utils/target.js").pickTarget(event);   // mention, reply ya inbox wala banda
+  if (!two) return api.sendMessage("Please mention 1 person, or reply to their message with this command.", threadID, messageID);
+  return makeImage({ one, two })
+    .then(async path => {
+      // paise sirf tab jab picture ban jaye (pehle bina tag ke bhi mil jaate the)
+      await Currencies.increaseMoney(event.senderID, parseInt(hc*rd));
+      return api.sendMessage({ body: `[❤️] The level of affection between you and that person is: ${hc} %\n[❤️] The two of you are blessed by BOT: ${((hc)*rd)} $\n[❤️] Wish you happy 🍀`, attachment: fs.createReadStream(path)}, threadID, () => { try { fs.unlinkSync(path); } catch (e) {} }, messageID);
+    })
+    .catch(e => { console.log(`[ kiss ] Failed: ${e.message}`); api.sendMessage("⚠️ Picture nahi ban saki, thori der baad try karo.", threadID, messageID); });
 }

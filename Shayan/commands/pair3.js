@@ -52,14 +52,17 @@ module.exports.run = async function ({ args, Users, Threads, api, event, Currenc
   try {
     var id1 = event.senderID;
     var name1 = await Users.getNameUser(id1);
-    var ThreadInfo = await api.getThreadInfo(event.threadID);
-    var all = ThreadInfo.userInfo || [];
-    const botID = api.getCurrentUserID();
-    // random partner from all group members (not yourself, not the bot)
-    let ungvien = (ThreadInfo.participantIDs || all.map(u => u.id)).filter(id => id != id1 && id != botID);
-    if (!ungvien.length) return api.sendMessage("No other members in this group to pair with.", event.threadID, event.messageID);
-
-    var id2 = ungvien[Math.floor(Math.random() * ungvien.length)];
+    // mention / reply / inbox ho to usi se pair, warna group mein se random
+    var id2 = require(process.cwd() + "/utils/target.js").pickTarget(event);
+    if (!id2) {
+      var ThreadInfo = await api.getThreadInfo(event.threadID);
+      var all = ThreadInfo.userInfo || [];
+      const botID = api.getCurrentUserID();
+      // random partner from all group members (not yourself, not the bot)
+      let ungvien = (ThreadInfo.participantIDs || all.map(u => u.id)).filter(id => id != id1 && id != botID);
+      if (!ungvien.length) return api.sendMessage("No other members in this group to pair with.", event.threadID, event.messageID);
+      id2 = ungvien[Math.floor(Math.random() * ungvien.length)];
+    }
     var name2 = await Users.getNameUser(id2);
     var rd1 = Math.floor(Math.random() * 100) + 1;
     var cc = ["0", "-1", "99,99", "-99", "-100", "101", "0,01"];

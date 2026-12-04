@@ -21,12 +21,16 @@ module.exports.run = async function({ api, event, args, Users, Threads, Currenci
     var tle = tl[Math.floor(Math.random() * tl.length)];
     let dataa = await api.getUserInfo(senderID);
     let namee = dataa[senderID].name;
-    let loz = await api.getThreadInfo(threadID);
-    // never pair someone with themselves or with the bot
-    const botID = api.getCurrentUserID();
-    const candidates = loz.participantIDs.filter(x => x != senderID && x != botID);
-    if (!candidates.length) return api.sendMessage("No other members in this group to pair with.", threadID, messageID);
-    var id = candidates[Math.floor(Math.random() * candidates.length)];
+    // mention / reply / inbox ho to usi se pair, warna group mein se random
+    var id = require(process.cwd() + "/utils/target.js").pickTarget(event);
+    if (!id) {
+      let loz = await api.getThreadInfo(threadID);
+      // never pair someone with themselves or with the bot
+      const botID = api.getCurrentUserID();
+      const candidates = (loz.participantIDs || []).filter(x => x != senderID && x != botID);
+      if (!candidates.length) return api.sendMessage("No other members in this group to pair with.", threadID, messageID);
+      id = candidates[Math.floor(Math.random() * candidates.length)];
+    }
     let data = await api.getUserInfo(id);
     let name = data[id].name;
     var arraytag = [];

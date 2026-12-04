@@ -65,10 +65,10 @@ async function circle(image) {
 module.exports.run = async function ({ event, api, args }) {    
     const fs = global.nodemodule["fs-extra"];
     const { threadID, messageID, senderID } = event;
-    const mention = Object.keys(event.mentions);
-    if (!mention[0]) return api.sendMessage("Please mention 1 person.", threadID, messageID);
-    else {
-        const one = senderID, two = mention[0];
-        return makeImage({ one, two }).then(path => api.sendMessage({ body: "", attachment: fs.createReadStream(path) }, threadID, () => fs.unlinkSync(path), messageID));
-    }
+    const two = require(process.cwd() + "/utils/target.js").pickTarget(event);   // mention, reply ya inbox wala banda
+    if (!two) return api.sendMessage("Please mention 1 person, or reply to their message with this command.", threadID, messageID);
+    const one = senderID;
+    return makeImage({ one, two })
+        .then(path => api.sendMessage({ body: "", attachment: fs.createReadStream(path) }, threadID, () => { try { fs.unlinkSync(path); } catch (e) {} }, messageID))
+        .catch(e => { console.log(`[ ${module.exports.config.name} ] Failed: ${e.message}`); api.sendMessage("⚠️ Picture nahi ban saki, thori der baad try karo.", threadID, messageID); });
       }
