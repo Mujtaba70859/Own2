@@ -38,6 +38,16 @@ function getSettings() {
     };
 }
 
+// SimSimi ke jawab aam log sikhate hain, is liye un mein gaaliyan aur 18+ baatein aa jati hain.
+// Aisa jawab mile to use nahi bhejte.
+// (aam alfaaz jaise "chodo" = chhor do, "ganda", "kutta", "چودہ" = 14 jaan boojh kar shamil nahi)
+const BAD_ROMAN = /\b(bc|mc|bkl|bsdk\w*|bhosd\w*|madarch\w*|maderch\w*|behe?nch\w*|bhench\w*|chut(iya|iye|iyap\w*)?|choot\w*|lund\w*|lnd|gaand\w*|gand|gandu|harami\w*|haramzad\w*|kutti|kutte\s+ki\s+aulad|kamin[aei]|randi\w*|ra?ndwa|phudd?\w*|fudd?i\w*|chudai|jhaa?nt\w*|f+u+c+k\w*|fck\w*|bitch\w*|slut\w*|whore\w*|sex\w*|nude\w*|naked|porn\w*|dick\w*|pussy|boobs?|asshole|bastard)\b/i;
+const BAD_URDU = ["حرامی", "حرامزاد", "حرام زاد", "کتی", "کمینہ", "کمینی", "گانڈ", "چوتیا", "رنڈی", "بہنچود", "بہن چود", "مادرچود", "ماں چود", "پھدی", "لنڈ", "سیکس", "ننگی"];
+function isBadReply(text) {
+    const t = String(text || "");
+    return BAD_ROMAN.test(t) || BAD_URDU.some(w => t.includes(w));
+}
+
 // Returns { answer } on success, or { error } with a short reason.
 async function simsimi(text) {
     const axios = require("axios");
@@ -49,10 +59,14 @@ async function simsimi(text) {
             method: "POST",
             timeout: 15000,
             headers: { "Content-Type": "application/json", "x-api-key": apiKey },
-            // SimSimi accepts at most 100 characters per message
-            data: { utext: String(text).slice(0, 100), lang }
+            // SimSimi accepts at most 100 characters per message.
+            // atext_bad_prob_max: SimSimi ke ganday/badtameez jawab na bhejo (0 = sab se saaf, 1 = kuch bhi)
+            data: { utext: String(text).slice(0, 100), lang, atext_bad_prob_max: 0.1 }
         });
-        if (data && data.status == 200 && data.atext) return { answer: data.atext };
+        if (data && data.status == 200 && data.atext) {
+            if (isBadReply(data.atext)) return { error: "noanswer" };   // gaali ya 18+ wala jawab: phenk do
+            return { answer: data.atext };
+        }
         if (data && data.status == 228) return { error: "noanswer" };
         return { error: "api", detail: data && (data.statusMessage || data.status) };
     } catch (e) {
@@ -92,8 +106,11 @@ async function geminiModelCall(text, geminiKey, geminiModel) {
                     parts: [{
                         text: `You are ${botName}, a fun and friendly chat buddy in a Facebook Messenger group. ` +
                             "Reply in the same language and script the user writes in (often Roman Urdu or Roman Hindi). " +
+                            "Actually answer what the person said: stay on topic, make sense, never a random line. " +
+                            "If they ask a question, give a correct, helpful answer. " +
                             "Keep replies short (1-2 sentences), casual and playful, like a friend texting. " +
-                            "Use an emoji sometimes. Keep it friendly and respectful."
+                            "Use an emoji sometimes. Keep it friendly and respectful: no insults, no gaali, nothing 18+, " +
+                            "even if the user is rude or asks for it."
                     }]
                 },
                 contents: [{ role: "user", parts: [{ text: String(text).slice(0, 500) }] }],
@@ -113,28 +130,34 @@ async function geminiModelCall(text, geminiKey, geminiModel) {
     }
 }
 
-// Try SimSimi first; if it fails for any reason, fall back to Gemini.
-// Answers taught with #teach (data/teach.json) come before everything else.
+// Order (best answers first):
+//   1) #teach answers (data/teach.json)  2) Gemini AI  3) Groq / OpenAI AI
+//   4) SimSimi, only as the last backup, with bad replies filtered out.
+// (SimSimi used to come first: its answers are taught by random users, so they were often
+//  wrong, off-topic or rude.)
 async function getReply(text) {
     try {
         const taught = require("./teach.js").answerFor(text);
         if (taught) return { answer: taught, source: "teach" };
     } catch (e) { }
+    if (getSettings().geminiKey) {
+        const gem = await gemini(text);
+        if (gem.answer && !isBadReply(gem.answer)) return gem;
+        console.log(`[ SIM ] Gemini: ${gem.error || "filtered"}${gem.detail ? " (" + gem.detail + ")" : ""}`);
+    }
+    // backups: Groq, then OpenAI (config.json "sim": { "GROQ_APIKEY", "OPENAI_APIKEY" })
+    try {
+        const ai = await require("../../utils/gemini.js").ask({
+            only: ["groq", "openai"], maxOutputTokens: 300,
+            system: `You are ${(global.config && global.config.BOTNAME) || "Sim"}, a fun friendly chat buddy in a Messenger group. Reply in the same language the user writes (often Roman Urdu), 1-2 short sentences, casual. Actually answer what they said and stay on topic. No insults, no gaali, never anything 18+.`,
+            messages: [{ role: "user", text: String(text).slice(0, 500) }]
+        });
+        if (ai.text && !isBadReply(ai.text)) return { answer: ai.text.slice(0, 1000) };
+    } catch (e) { console.log(`[ SIM ] Groq/OpenAI: ${e.message}`); }
+    // last backup: SimSimi (bad replies are dropped inside simsimi())
     const sim = await simsimi(text);
     if (sim.answer) return sim;
     if (sim.error != "noanswer") console.log(`[ SIM ] SimSimi: ${errorText[sim.error]}${sim.detail ? " (" + sim.detail + ")" : ""}`);
-    if (getSettings().geminiKey) {
-        const gem = await gemini(text);
-        if (gem.answer) return gem;
-        console.log(`[ SIM ] Gemini: ${gem.error}${gem.detail ? " (" + gem.detail + ")" : ""}`);
-    }
-    // last backups: Groq, then OpenAI (config.json "sim": { "GROQ_APIKEY", "OPENAI_APIKEY" })
-    const ai = await require("../../utils/gemini.js").ask({
-        only: ["groq", "openai"], maxOutputTokens: 300,
-        system: `You are ${(global.config && global.config.BOTNAME) || "Sim"}, a fun friendly chat buddy in a Messenger group. Reply in the same language the user writes (often Roman Urdu), 1-2 short sentences, casual. Never anything 18+.`,
-        messages: [{ role: "user", text: String(text).slice(0, 500) }]
-    });
-    if (ai.text) return { answer: ai.text.slice(0, 1000) };
     return sim;
 }
 
