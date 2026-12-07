@@ -53,19 +53,34 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/ffmpeg
-          key: ffmpeg-static-linux-x64-v1
+          key: ffmpeg-static-linux-x64-v2
 
       - name: Install ffmpeg
         run: |
           if command -v ffmpeg >/dev/null 2>&1; then echo "ffmpeg already installed"; exit 0; fi
-          if [ ! -x "$HOME/ffmpeg/ffmpeg" ]; then
-            mkdir -p "$HOME/ffmpeg"
-            curl -sSL --retry 3 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz \
-              | tar -xJ -C "$HOME/ffmpeg" --strip-components=1 --wildcards '*/ffmpeg' '*/ffprobe' \
-              || { echo "static ffmpeg download failed, using apt"; sudo apt-get update && sudo apt-get install -y ffmpeg; exit 0; }
+          DIR="$HOME/ffmpeg"
+          # download one static build and take ffmpeg + ffprobe out of it; gives up quickly if the site is down
+          get() {
+            rm -rf "$DIR" /tmp/ff /tmp/ff.tar.xz; mkdir -p "$DIR" /tmp/ff
+            curl -sSfL --connect-timeout 15 --max-time 120 --retry 1 -o /tmp/ff.tar.xz "$1" \
+              && tar -xJf /tmp/ff.tar.xz -C /tmp/ff \
+              && find /tmp/ff -type f \( -name ffmpeg -o -name ffprobe \) -exec mv {} "$DIR/" \; \
+              && "$DIR/ffmpeg" -version >/dev/null && "$DIR/ffprobe" -version >/dev/null
+          }
+          if [ ! -x "$DIR/ffmpeg" ]; then
+            # 1) GitHub  2) johnvansickle.com  3) apt
+            get https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz \
+              || get https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz \
+              || {
+                rm -rf "$DIR"   # don't save an empty folder in the cache
+                echo "static ffmpeg download failed, using apt"
+                { sudo apt-get update && sudo apt-get install -y ffmpeg; } \
+                  || echo "::warning::ffmpeg could not be installed: the bot starts, but #music / #video may fail"
+                exit 0
+              }
           fi
-          echo "$HOME/ffmpeg" >> "$GITHUB_PATH"
-          "$HOME/ffmpeg/ffmpeg" -version | head -1
+          echo "$DIR" >> "$GITHUB_PATH"
+          "$DIR/ffmpeg" -version | head -1
 
       # Secret files are created here from GitHub Secrets, so they are never stored in the repo
       - name: Create appstate.json and cookies.txt
