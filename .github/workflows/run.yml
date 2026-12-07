@@ -112,6 +112,8 @@ jobs:
           else
             echo "YouTube cookies: not set (#music / #video may be blocked by YouTube on GitHub servers)"
           fi
+          # repairs a badly pasted cookies.txt and shows on the run's page if YouTube accepts it (no values are printed)
+          node tools/check-yt-cookies.js || true
 
       - name: Start the bot
         env:

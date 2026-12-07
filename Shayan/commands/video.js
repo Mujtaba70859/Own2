@@ -89,24 +89,43 @@ module.exports = {
       // Download with yt-dlp (audio: m4a, video: mp4)
       downloadPath = await downloadYouTube(videoId, type, path.join(__dirname, "cache"));
 
-      api.setMessageReaction("✅", event.messageID, () => {}, true);
-
-      // Send the downloaded file to the user
-      const sentPath = downloadPath;
-      await api.sendMessage(
+      // Send the file, and check that Facebook really accepted it (one more try if not)
+      const sizeMB = (fs.statSync(downloadPath).size / 1048576).toFixed(1);
+      console.log(`[ video ] ${videoId}: downloaded (${sizeMB} MB), sending...`);
+      const sendFile = () => api.sendMessage(
         {
-          attachment: fs.createReadStream(sentPath),
-          body: `🖤 Title: ${topResult.title}\n\n Here is your ${
+          attachment: fs.createReadStream(downloadPath),
+          body: `🖤 Title: ${topResult.title}
+
+ Here is your ${
             type === "audio" ? "audio" : "video"
           } 🎧:`,
         },
         event.threadID,
-        () => {
-          try { fs.unlinkSync(sentPath); } catch (e) {} // Cleanup after sending
-          if (processingMessage) api.unsendMessage(processingMessage.messageID);
-        },
+        null,
         event.messageID
       );
+      const reasonOf = (e) => {
+        const r = e && (e.errorDescription || e.errorSummary || e.error || e.message);
+        return `${(e && e.error) || ""} ${typeof r === "string" ? r : ""}`.trim().slice(0, 200) || "unknown reason";
+      };
+      let info;
+      try {
+        info = await sendFile();
+      } catch (e) {
+        console.log(`[ video ] ${videoId}: Facebook did not accept the file (${reasonOf(e)}), trying once more...`);
+        await new Promise((r) => setTimeout(r, 5000));
+        try {
+          info = await sendFile();
+        } catch (e2) {
+          console.log(`[ video ] ${videoId}: second try failed too (${reasonOf(e2)})`);
+          throw new Error("The file was downloaded, but Facebook did not let the bot send it. Try again later.");
+        }
+      }
+      console.log(`[ video ] ${videoId}: sent (message ${(info && info.messageID) || "without ID"})`);
+      api.setMessageReaction("✅", event.messageID, () => {}, true);
+      try { fs.unlinkSync(downloadPath); } catch (e) {} // Cleanup after sending
+      if (processingMessage) api.unsendMessage(processingMessage.messageID);
     } catch (error) {
       console.error(`Failed to download and send song: ${error.message}`);
       if (downloadPath) try { fs.unlinkSync(downloadPath); } catch (e) {}
