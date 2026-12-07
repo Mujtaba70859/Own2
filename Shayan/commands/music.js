@@ -3,7 +3,9 @@ const axios = require("axios");
 const fs = require("fs");
 const path = require("path");
 const ytSearch = require("yt-search");
-const { downloadYouTube } = require("../../utils/ytdlp.js");
+const { downloadYouTube, downloadSoundCloud } = require("../../utils/ytdlp.js");
+
+const RETRY_WAIT = 10 * 1000; // pause before the second YouTube try
 
 // Search YouTube: official YouTube Data API first (key from config.json), yt-search as backup.
 async function searchYouTube(query, moduleName) {
@@ -35,10 +37,10 @@ async function searchYouTube(query, moduleName) {
 module.exports = {
   config: {
     name: "music",
-    version: "1.0.3",
+    version: "1.1.0",
     hasPermssion: 0,
     credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
-    description: "Download YouTube song from keyword search and link",
+    description: "Download a song from YouTube (SoundCloud is the backup when YouTube fails)",
     commandCategory: "Media",
     usages: "[songName] [type]",
     cooldowns: 5,
@@ -77,17 +79,41 @@ module.exports = {
     try {
       if (!songName) throw new Error("Please enter a song name.");
 
-      // Search for the song on YouTube
-      const topResult = await searchYouTube(songName, module.exports.config.name);
-      if (!topResult) {
-        throw new Error("No results found for your search query.");
-      }
-      const videoId = topResult.videoId;
-
       api.setMessageReaction("⌛", event.messageID, () => {}, true);
 
-      // Download with yt-dlp (audio: m4a, video: mp4)
-      downloadPath = await downloadYouTube(videoId, type, path.join(__dirname, "cache"));
+      const cacheDir = path.join(__dirname, "cache");
+      let topResult = null, title, source = "YouTube";
+      const fromYouTube = async () => {
+        // Search for the song on YouTube (once)
+        if (!topResult) topResult = await searchYouTube(songName, module.exports.config.name);
+        if (!topResult) throw new Error("No results found for your search query.");
+        // Download with yt-dlp (audio: m4a, video: mp4)
+        downloadPath = await downloadYouTube(topResult.videoId, type, cacheDir);
+        title = topResult.title;
+      };
+      // Order for songs: YouTube -> SoundCloud -> YouTube once more
+      try {
+        await fromYouTube();
+      } catch (ytError) {
+        // YouTube didn't work: take the song from SoundCloud (audio only; a too long song stays too long)
+        if (type !== "audio" || ytError.tooBig) throw ytError;
+        console.log(`[ music ] YouTube failed (${ytError.message}), trying SoundCloud`);
+        // a pasted link can't be searched on SoundCloud: use the video's title instead
+        const isLink = /^https?:\/\//i.test(songName);
+        const query = isLink ? (topResult && topResult.title) : songName;
+        try {
+          if (!query) throw new Error("no song name to search for");
+          const sc = await downloadSoundCloud(query, cacheDir);
+          downloadPath = sc.file;
+          title = sc.title;
+          source = "SoundCloud";
+        } catch (scError) {
+          // not on SoundCloud: YouTube's blocks are often short, so try it one more time
+          console.log(`[ music ] SoundCloud failed too (${scError.message}), trying YouTube again`);
+          await new Promise((r) => setTimeout(r, RETRY_WAIT));
+          await fromYouTube();
+        }
+      }
 
       api.setMessageReaction("✅", event.messageID, () => {}, true);
 
@@ -96,7 +122,7 @@ module.exports = {
       await api.sendMessage(
         {
           attachment: fs.createReadStream(sentPath),
-          body: `🖤 Title: ${topResult.title}\n\n Here is your ${
+          body: `🖤 Title: ${title}\n🎵 From: ${source}\n\n Here is your ${
             type === "audio" ? "audio" : "video"
           } 🎧:`,
         },

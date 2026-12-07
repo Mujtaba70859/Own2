@@ -1,4 +1,4 @@
-// Small wrapper around the yt-dlp program for downloading YouTube audio/video.
+// Small wrapper around the yt-dlp program for downloading YouTube audio/video (and SoundCloud songs as backup).
 // - Downloads the official standalone yt-dlp binary into ./bin on first use (no Python needed).
 // - Checks for a yt-dlp update once per bot start (YouTube changes often).
 // - Uses Node.js as the JavaScript runtime that yt-dlp needs for YouTube.
@@ -132,8 +132,8 @@ async function downloadYouTube(videoId, type, outDir) {
         if (!/format is not available|n challenge|signature|confirm you.?re not a bot|Sign in to confirm|only images are available|player response|content isn.?t available|try again later|HTTP Error 429|HTTP Error 403/i.test(out)) break;
         console.log(`[ yt-dlp ] ${videoId}: no usable format with player ${players || "default"}, trying another...`);
     }
-    if (/larger than max-filesize/i.test(out)) throw new Error(`File is bigger than ${MAX_FILESIZE}B (Messenger limit). Try a shorter one.`);
-    if (/does not pass filter/i.test(out)) throw new Error(`Too long. Max length is ${limit.maxSeconds / 60} minutes for ${type}.`);
+    if (/larger than max-filesize/i.test(out)) throw Object.assign(new Error(`File is bigger than ${MAX_FILESIZE}B (Messenger limit). Try a shorter one.`), { tooBig: true });
+    if (/does not pass filter/i.test(out)) throw Object.assign(new Error(`Too long. Max length is ${limit.maxSeconds / 60} minutes for ${type}.`), { tooBig: true });
     if (/confirm you.?re not a bot/i.test(out)) {
         console.log("[ yt-dlp ] YouTube is blocking this server. Add YouTube cookies (YT_COOKIES secret / cookies.txt).");
         throw new Error("YouTube blocked the download on this server. Bot admin needs to add YouTube cookies.");
@@ -184,4 +184,59 @@ async function downloadLink(url, outDir, { maxSeconds = 10 * 60 } = {}) {
     throw new Error("Couldn't download this video, please try again later.");
 }
 
-module.exports = { downloadYouTube, downloadLink, ensureReady };
+// ---------- SoundCloud: backup for songs when YouTube doesn't work (no API key needed) ----------
+const REMIX_WORDS = /\b(remix|slowed|reverb|lo-?fi|8d|flip|mashup|cover|karaoke|instrumental|nightcore|sped|bass boosted|boosted|acoustic|live)\b/gi;
+const SKIP_WORDS = new Set(["song", "songs", "audio", "video", "official", "full", "lyrics", "lyrical", "music", "the", "and", "feat"]);
+const wordsOf = (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu) || [];
+
+// Best full-length match for the query, or null. tracks = [{ title, uploader, duration, format_id, webpage_url }]
+function pickTrack(tracks, query, maxSeconds) {
+    let wanted = [...new Set(wordsOf(query))].filter((w) => w.length > 1 && !SKIP_WORDS.has(w));
+    if (!wanted.length) wanted = [...new Set(wordsOf(query))];
+    const askedFor = new Set((String(query).match(REMIX_WORDS) || []).map((w) => w.toLowerCase()));
+    let best = null;
+    tracks.forEach((t, i) => {
+        // 30-second previews (paid songs) are not the song
+        if (!t || !t.webpage_url || /preview/i.test(t.format_id || "") || !(t.duration > 31) || t.duration > maxSeconds) return;
+        const have = new Set(wordsOf(`${t.title} ${t.uploader}`));
+        const match = wanted.length ? wanted.filter((w) => have.has(w)).length / wanted.length : 0;
+        if (match < 0.5) return;                                   // a different song
+        const changed = (String(t.title).match(REMIX_WORDS) || []).some((w) => !askedFor.has(w.toLowerCase()));
+        const score = match * 10 - (changed ? 4 : 0) - i * 0.3;    // the original before remixes, then SoundCloud's own order
+        if (!best || score > best.score) best = { score, track: t };
+    });
+    return best && best.track;
+}
+
+/**
+ * Search a song on SoundCloud and download it.
+ * Resolves to { file, title }. Rejects with a user-friendly Error.
+ */
+async function downloadSoundCloud(query, outDir) {
+    const q = String(query || "").replace(/\s+/g, " ").trim().slice(0, 150);
+    if (!q) throw new Error("Please enter a song name.");
+    const { maxSeconds } = LIMITS.audio;
+    await ensureReady();
+    const found = await run(["--no-warnings", "--ignore-errors", "--skip-download",
+        "--print", "%(.{title,uploader,duration,format_id,webpage_url})j", `scsearch8:${q}`], 90 * 1000);
+    const tracks = found.stdout.split("\n").map((l) => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean);
+    const track = pickTrack(tracks, q, maxSeconds);
+    if (!track) {
+        if (!tracks.length && found.error) console.log("[ yt-dlp ] SoundCloud search: " + (found.stderr.trim().split("\n").pop() || found.error.message));
+        throw new Error("This song was not found on SoundCloud.");
+    }
+
+    fs.mkdirSync(outDir, { recursive: true });
+    const prefix = path.join(outDir, `sc_${Date.now()}_${Math.floor(Math.random() * 1e6)}`);
+    const base = path.basename(prefix);
+    const res = await run(["--no-playlist", "--no-progress", "--no-warnings", "--no-mtime",
+        "-f", "bestaudio[ext=m4a][format_id!*=preview]/bestaudio[ext=mp3][format_id!*=preview]/bestaudio[format_id!*=preview]",
+        "--max-filesize", MAX_FILESIZE, "-o", prefix + ".%(ext)s", track.webpage_url], 3 * 60 * 1000);
+    const file = fs.readdirSync(outDir).find((f) => f.startsWith(base) && !/\.(part|ytdl)/.test(f));
+    if (file && !res.error && fs.statSync(path.join(outDir, file)).size <= 25 * 1024 * 1024) return { file: path.join(outDir, file), title: track.title };
+    cleanup(prefix);
+    console.log("[ yt-dlp ] SoundCloud: " + (res.stderr.trim().split("\n").pop() || (res.error && res.error.message) || "no usable file"));
+    throw new Error("SoundCloud download failed.");
+}
+
+module.exports = { downloadYouTube, downloadLink, downloadSoundCloud, ensureReady, _test: { pickTrack } };
