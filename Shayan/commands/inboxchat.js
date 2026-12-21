@@ -2,7 +2,7 @@ module.exports.config = {
   name: "inboxchat",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+  credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
   description: "Automatic friendly AI replies when someone messages the bot in its inbox",
   commandCategory: "AI",
   usages: "(automatic in the bot's inbox) | status",

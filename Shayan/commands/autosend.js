@@ -6,7 +6,7 @@ module.exports.config = {
     name: 'autosent',
     version: '10.0.0',
     hasPermssion: 0,
-    credits: '𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭',
+    credits: '𝐓𝐚𝐲𝐲𝐚𝐛',
     description: 'Set Karne Ke Bad Automatically Msg Send Karega',
     commandCategory: 'group messenger',
     usages: '[]',

@@ -2,7 +2,7 @@ module.exports.config = {
     name: "console",
     version: "1.0.0",
     hasPermssion: 3,
-    credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+    credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
     description: "Make the console more beautiful",
     commandCategory: "Admin-bot system",
     usages: "console ",
@@ -28,7 +28,7 @@ job[Math.floor(Math.random() * job.length)]
   var random4 = job[Math.floor(Math.random() * job.length)]
   var random5 = job[Math.floor(Math.random() * job.length)]
   var random6 = job[Math.floor(Math.random() * job.length)]
-    console.log(chalk.hex("#" + random)(`[💓]→ Group name: ${nameBox}`) + `\n` + chalk.hex("#" + random5)(`[🔎]→ Group ID: ${event.threadID}`) + `\n` + chalk.hex("#" + random6)(`[🔱]→ User name: ${nameUser}`) + `\n` + chalk.hex("#" + random1)(`[📝]→ User ID: ${event.senderID}`) + `\n` + chalk.hex("#" + random2)(`[📩]→ Content: ${msg}`) + `\n` + chalk.hex("#" + random3)(`[ ${time} ]`) + `\n` + chalk.hex("#" + random4)(`◆━━━━━━━━━◆SHAYAN BOT🐧◆━━━━━━━━◆\n`)); 
+    console.log(chalk.hex("#" + random)(`[💓]→ Group name: ${nameBox}`) + `\n` + chalk.hex("#" + random5)(`[🔎]→ Group ID: ${event.threadID}`) + `\n` + chalk.hex("#" + random6)(`[🔱]→ User name: ${nameUser}`) + `\n` + chalk.hex("#" + random1)(`[📝]→ User ID: ${event.senderID}`) + `\n` + chalk.hex("#" + random2)(`[📩]→ Content: ${msg}`) + `\n` + chalk.hex("#" + random3)(`[ ${time} ]`) + `\n` + chalk.hex("#" + random4)(`◆━━━━━━━━━◆TAYYAB BOT🐧◆━━━━━━━━◆\n`)); 
 }
 module.exports.languages = {
   "vi": {"on": "On","off": "Off","successText": "console successfully",},

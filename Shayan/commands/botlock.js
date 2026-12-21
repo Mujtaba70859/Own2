@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "botlock",
 	version: "1.0.0",
 	hasPermssion: 0,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "Owner only: lock the whole bot (it stops answering everyone) or unlock it",
 	commandCategory: "owner",
 	usages: "on | off",

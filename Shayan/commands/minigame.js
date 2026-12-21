@@ -3,7 +3,7 @@ module.exports.config = {
     name: "game",
     version: "1.1.8",
     hasPermssion: 0,
-    credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+    credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
     description: "Chasing catchphrases on your own messenger!!!",
     commandCategory: "Entertainment",
     usages: "[1/2]",

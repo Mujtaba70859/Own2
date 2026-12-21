@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "shell",
 	version: "7.3.1",
 	hasPermssion: 2,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "running shell",
 	commandCategory: "System",
 	usages: "[shell]",

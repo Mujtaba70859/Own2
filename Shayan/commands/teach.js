@@ -2,7 +2,7 @@ module.exports.config = {
     name: "teach",
     version: "2.0.0",
     hasPermssion: 0,
-    credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+    credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
     description: "Teach the bot: when someone says X, the sim chat answers Y",
     commandCategory: "AI",
     usages: "| [question] => [answer] | list | del [question]",

@@ -4,7 +4,7 @@ const timee = 120 // During `timee` spam `num` times will be banned
   name: "spamban",
   version: "2.0.0",
   hasPermssion: 0,
-  credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+  credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
   description: `automatically ban users if spam bots ${num} time/${timee}s`,
   commandCategory: "System",
   usages: "x",

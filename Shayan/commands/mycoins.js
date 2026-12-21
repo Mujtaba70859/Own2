@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "coin",
 	version: "1.0.2",
 	hasPermssion: 0,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "Check the amount of yourself or the person tagged",
 	commandCategory: "economy",
 	usages: "[Tag]",

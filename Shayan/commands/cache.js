@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "cache",
 	version: "1.0.1",
 	hasPermssion: 2,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "Delete file or folder in cache folder",
 	commandCategory: "Admin-bot system",
 	usages: "\ncache start <text>\ncache ext <text>\ncache <text>\ncache [blank]\ncache help\nNOTE: <text> is the character you enter as you like",
@@ -46,7 +46,7 @@ module.exports.run = async function({ api, event, args, Threads }) {
   if(args[0] == 'help') {
     	//❎do not edit author name❎
 	var msg = `
-  👉Module code by 𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭👈
+  👉Module code by 𝐓𝐚𝐲𝐲𝐚𝐛👈
 How to use commands:
 •Key: start <text>
 •Effects: Filtering the file to delete the optional character

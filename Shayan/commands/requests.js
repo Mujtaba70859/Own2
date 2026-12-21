@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "requests",
 	version: "2.0.0",
 	hasPermssion: 2,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "Message requests from people who aren't the bot's friends: list, accept, reject, or auto-accept on/off",
 	commandCategory: "admin",
 	usages: "| list | accept [ID] | reject [ID] | groups on/off | inbox on/off | all on/off",

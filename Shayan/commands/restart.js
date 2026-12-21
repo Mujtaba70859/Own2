@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "restart",
 	version: "1.1.0",
 	hasPermssion: 2,
-	credits: "𝙎𝙝𝙖𝙮𝙖𝙣 𝘽𝙪𝙏𝙩",
+	credits: "𝙏𝙖𝙮𝙮𝙖𝙗",
 	description: "Restart the bot (on GitHub: starts a fresh run, so new cookies/keys from Secrets are loaded)",
 	commandCategory: "system",
 	usages: "",

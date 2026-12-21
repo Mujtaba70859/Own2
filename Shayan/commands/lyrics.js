@@ -2,7 +2,7 @@ module.exports.config = {
   name: "lyrics",
   version: "2.0.0",
   hasPermssion: 0,
-  credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+  credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
   description: "Get the lyrics of a song",
   commandCategory: "music",
   usages: "[song name] (optionally: song - singer)",

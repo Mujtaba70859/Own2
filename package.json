@@ -1,7 +1,7 @@
 {
   "name": "Shayan",
   "version": "10.1.1",
-  "description": "A simple Facebook Messenger Bot made by 𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭.",
+  "description": "A simple Facebook Messenger Bot made by 𝐓𝐚𝐲𝐲𝐚𝐛.",
   "main": "Shayan.js",
   "engines": {
     "node": "20.x",
@@ -29,7 +29,7 @@
     "prince",
     "mental"
   ],
-  "author": "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+  "author": "𝐓𝐚𝐲𝐲𝐚𝐛",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/Mujtabawebdev/Bot-Version-1.0/issues"

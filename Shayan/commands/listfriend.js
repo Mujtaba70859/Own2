@@ -2,7 +2,7 @@ module.exports.config = {
   name: "listfriend",
   version: "1.0.0",
   hasPermssion: 2,
-  credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+  credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
   description: "View friends information/Delete friends by replying",
   commandCategory: "System",
   usages: "",

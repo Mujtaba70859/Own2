@@ -2,7 +2,7 @@ module.exports.config = {
     name: "emoji",
     version: "1.0.0",
     hasPermssion: 0,
-    credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+    credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
     description: "Encrypt messages to Emoji and vice versa",
     commandCategory: "Tool",
     usages: "emojitroll en <text>\nor\nemojitroll de <text>",

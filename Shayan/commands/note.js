@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "note",
 	version: "2.0.0",
 	hasPermssion: 0,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "Notes for each group (rules, info...). Anyone can read them; group admins add/remove.",
 	commandCategory: "Box chat",
 	usages: "| add [text] | remove [number] | remove all",

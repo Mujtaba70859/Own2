@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "package",
 	version: "1.0.1", 
 	hasPermssion: 0,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭", //don't change the credits please
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛", //don't change the credits please
 	description: ".",
 	commandCategory: "system",
 	cooldowns: 1,
@@ -22,7 +22,7 @@ var callback = () => api.sendMessage({body:`
 {
 	"name": "Shayan",
 	"version": "30.0.0",
-	"description": "A simple Facebook Messenger Bot made by 𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭.",
+	"description": "A simple Facebook Messenger Bot made by 𝐓𝐚𝐲𝐲𝐚𝐛.",
 	"main": "Shayan.js",
 	"scripts": {
 		"start": "node index.js",
@@ -43,7 +43,7 @@ var callback = () => api.sendMessage({body:`
 		"prince",
 		"mental"
 	],
-	"author": "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	"author": "𝐓𝐚𝐲𝐲𝐚𝐛",
 	"license": "GPL-3.0",
 	"bugs": {
 		"url": "https://www.facebook.com/profile.php?id=61575300662779"

@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "clearcache",
 	version: "1.0.0",
 	hasPermssion: 2,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "Delete cache file/folder",
 	commandCategory: "system",
 	usages: "",
@@ -13,7 +13,7 @@ module.exports.run = async function ({ event, api, Currencies, args, Threads }) 
 const { writeFileSync, readdirSync, existsSync, unlinkSync } = require('fs-extra');
 const permission = (global.config.ADMINBOT || []).map(String); // bot admins from config.json
              if (!permission.includes(String(event.senderID)))
-             return api.sendMessage("Shayan only.", event.threadID, event.messageID);
+             return api.sendMessage("Tayyab only.", event.threadID, event.messageID);
   /*
   if(args[0] == "spam"){
       const { resolve } = require('path');

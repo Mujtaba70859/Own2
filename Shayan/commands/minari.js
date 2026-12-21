@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "minari",
 	version: "1.0.9",
 	hasPermssion: 0,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "Talk with AI Minari",
 	commandCategory: "Ai - chatbot",
 	usages: "[text/message/chat]",
@@ -19,11 +19,11 @@ if (!args[0]) {api.sendMessage("Please enter a message!",event.threadID, event.m
 const chatbot  =  new  Chatbot({name: "Minari", gender: "Najimi"});
     const res = await chatbot.chat(mess).catch(e => console.log(e));
 
- if(res === "My dear great botmaster, Shayan.") {
-    api.sendMessage(`I made by master 𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭, also known as Shayan`, event.threadID, event.messageID)
+ if(res === "My dear great botmaster, Tayyab.") {
+    api.sendMessage(`I made by master 𝐓𝐚𝐲𝐲𝐚𝐛, also known as Tayyab`, event.threadID, event.messageID)
     return;
               }   
-      if(res === "My birthplace is Shayan's laptop. What is your birthplace?") {
+      if(res === "My birthplace is Tayyab's laptop. What is your birthplace?") {
     api.sendMessage(`I live here in Rajasthan, India. What about you?`, event.threadID, event.messageID)
     return;
               } 
@@ -35,12 +35,12 @@ const chatbot  =  new  Chatbot({name: "Minari", gender: "Najimi"});
     api.sendMessage(`I suggest you to watch Boku no Pico, 10/10 wholesome.`, event.threadID, event.messageID)
     return;
               }     
-            if(res === "I was created by Shayan.") {
+            if(res === "I was created by Tayyab.") {
     api.sendMessage(`I was created by Prince.`, event.threadID, event.messageID)
     return;
               }     
               
-              if(res === "I obey 𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭.") {
+              if(res === "I obey 𝐓𝐚𝐲𝐲𝐚𝐛.") {
     api.sendMessage(`I obey Prince`, event.threadID, event.messageID)
     return;
               }     

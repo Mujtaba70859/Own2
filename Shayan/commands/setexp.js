@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "setexp",
 	version: "0.0.1",
 	hasPermssion: 2,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "change the expien of yourself or the person being tagged",
 	commandCategory: "system",
 	usages: "setexp [Tag]",
@@ -12,7 +12,7 @@ module.exports.config = {
 			key: 'Tag',
 			prompt: 'Leave blank or tag someone, you can tag more than one person',
 			type: 'Document',
-			example: '@Shayan'
+			example: '@Tayyab'
 		}
 	]
 };

@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "screenshot",
 	version: "1.0.0",
 	hasPermssion: 0,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "Take a screenshot of a website (NOT ALLOW NSFW PAGE)",
 	commandCategory: "other",
 	usages: "[url site]",

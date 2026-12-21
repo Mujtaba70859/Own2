@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "choose",
 	version: "1.0.1",
 	hasPermssion: 0,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "Thanks to the bot cho cho helped one of the things you need to do below",
 	commandCategory: "Utilities",
 	usages: "[Option 1] | [Option 2]",

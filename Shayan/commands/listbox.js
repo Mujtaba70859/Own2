@@ -1,7 +1,7 @@
 module.exports.config = {
   name: 'listbox',
   version: '1.0.0',
-  credits: '𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭',
+  credits: '𝐓𝐚𝐲𝐲𝐚𝐛',
   hasPermssion: 2,
   description: 'List thread bot participated',
   commandCategory: 'System',

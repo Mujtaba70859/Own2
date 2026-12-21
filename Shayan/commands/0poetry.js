@@ -2,7 +2,7 @@ module.exports.config = {
   name: "poetry",
   version: "2.0.0",
   hasPermssion: 0,
-  credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+  credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
   description: "Shayari by mood: the bot asks which kind (sad, romantic, friendship...) and sends a fresh one with emojis",
   commandCategory: "group",
   usages: "poetry | poetry sad / romantic / dosti / attitude ... (also works without the prefix)",

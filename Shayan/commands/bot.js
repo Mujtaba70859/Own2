@@ -25,10 +25,6 @@ var name = await Users.getNameUser(event.senderID);
 var tl = ["ji ji hukam kro 😂", "Bot na bolo! Janu bolo mujy aur janu sy piyar sy bat kerty hai 🥰🌸", "rat ko kahan thy nazar nahi ay bht miss kiya 🌸🌎", "Shaqal Sy masoom lgty ho 🥰 lkn hrkaton sy ni", "kash tum single hoty to aj hum mingle hoty 🥰😂", "Ha ha ab meri yaad ab ai na phly to janu sth busy thy 😾 ab ham ap sy naraz hai jao ap bye ☹️", "idr ao kuchii kuchii kru 😘", "Ary ghreeb awam roti banana ky liya athy main Pani ko istamal kerty ho 😂", "Ary ary itna yd na kiya kro🥰", "Hy Ma Mar Jawa janu itna piyar krty mujsy😂", "Har Waqat Mjhy Tang Kerta Rhta Ha 😂" , "ary ary bolo meri jan kia hal ha ;) ;* " , "Tum aunty ho yehh uncle 🤔 zinda lash lgty" , "ary ap ider 🤔 khair hai ider kia ker rhy ho 😂" , "wo b aesy e krty thy phr ek din koi onko goli mar gya 😂" , "ma ap ki ami ko btaou ga ap Facebook use kerty ho 😂" , "ary ap Wohi ho na jis ko ma nahi janta 😂" , "tang na karo goli mardu ga 😂" , "esy nah dakho piyar ho jay ga 😂" , "apkii pic dakhny sy phly shukhr hai ma andha hu 😂" , "esy hi hansty rhao kyu ky hnsa sy konsa apka bill ah jata hai 😂" , "Bot jaan ha sbki" , "Ji Ji Kia hal chal ha apky 🌸" , "Bot nhi Shahzada bolo sun k acha lgta 🌸" , "Bot gulam ha apka hukam kryn 🌸" , "Bot nahi bolo piyar sy janu bola kro na 🥰" , "wo be yhi khty thy sb phr ek din koi utha k ly gya onko 😂" , "Meri jan ek tm hi ho jo dil ma bs gay ho🥰ni te koshish czna ne v bht kiti c" , "Badal gay na tm the hi lanti 😂" , "kesa tera steel dy doungy wrga moo ay 😂" , "Apki shkl aesy lgti jesy gandi tar pr suki jarab latkai ho 😂" , "Bot bot na karo ma apsy set nhi ho skta" , "ib ajao shup shup k btein krty ha 🌸" , "Ek kahani suno meri zubani suno lnt deny ka dil krta ha isiliye pehly dil ki suno🌸" , "Marry me, I can boil water" , "Mujsy shadi karlo chocolate la k duga daily 🌸" , "Idr ao kesa apka chapair jesa moo lg raha 😂" , "Ajao jaan pizza khilau apko 🌸" , "Duniya ma sb kuch khtm ho skta saway logo ki bakwas k" , "Everything is temporary,But katna is permanent 😂" , "Jitna mrzi janu manu krlo end ma ghr waly nh many gy 😂" , "Sb kuch ho skta lkn fb ka relation kbi china jitna nh chl skta" , "Allhumdiallah Kabhi Kasi laRki ko Bhen ki nazar se nhi dekHa😌🤧", "Mushkil Toh Hoti Hogi Naa itni Sardi Me Apne Dono Chehry Dhote Hoye🙂", "Mein B Urooj Pey Charna chahta hoon, Sorry Jana chahta*☹️", "Parry Hat ma Londy baz nhi hu 🙂🤝", "Do Ankho Wali Larkia Bewafa hoti Hn Bro🙂💔", "Mera beta bda ho kar larkiyo ke inbox me °hey hello° karega🙂🏃", "Likhte Likhte Qalm Thak Gya Iss Qadr Begartiyaan Han Tumhari🙂", "🇱🇷: Take Medicine For Your Headache 🤕 🇵🇰 : Or Chalao Phone🙂", "Mene jab kisi ko Dil sy Chaha Kainat ny Mjhe us sy juda krny ki koshish ki💔🙂", "Itni Meri Age Ni Jitne Mera Masly Han Yawr💔😐", "Ameer Larki Set kr k sab Dosto ka udhar wapis karon ga😔🤲", "Lagtaa hai Career Bhi Titanic ki trhan dhoob Gaya Hai💔☹️", "جہاں پیاری لڑکیاں وہاں میں 🙂❤️🥀", "𝑻𝑯𝑬 𝑯𝑬𝑨𝑹𝑻 𝑾𝑨𝑺 𝑴𝑨𝑫𝑬 𝑻𝑶 𝑩𝑬 𝑩𝑹𝑶𝑲𝑬𝑵 💔🥺", "2001 me bachy kehty thy ink Dena 2023 me bachy kehty ہیں Link دینا🙂", "Mehnat Kro!! Kamyabi Apke Hont Chume Gi🙂🙌🏻", "Kahani suno Muje payar howa tha Us ki tarf se inkar howa tha 🙂🤝", "Piyarii piyarii larkiyan message karen JazakAllah🌚♥️🙌", "itna single hun ky khuwab mai bhi  lrki k han krny sy phly ankh khul jati🙂", "Zroori Nhi Har Lrki Dhoka Dey, Kch Larkiyan Galiyan Bhi Deti Hen.🙁💸", "موٹر سائیکل کو تیز بھگا کر لڑکیوں والے رکشے کے پاس سے کٹ مار کر گزرنے سے لڑکیاں ایمپریس نہیں ہوتی بلکہ گالیاں نکالتی ہیں🙂💔", "- sab chorr k chaly jaty hain kia etna bura hu mein - 🙂", "Piyari voice wali girlz mujhe voice message kar skti hen JazakAllah 🙂🤝", "Dekh lena 1 din mazak mazak may he sbsy handsome lrki pata longa🧐🙂", "Uski yaadein mujhe aisy ghair leti hain jaise shadi mein khusre ko 4 harami🙂💔", "Piyara NH Hun is lya koi dost NH h 🙃🌚", "Tum msg to kro, Tumhe ptane ki zimmedari meri 🌚🙂", "Teacher: any questions? Me: Kyun kisi ko wafa ke badly wafa nahi milti😕😂", "kCh LaRkian MujHe srf islYe ignOre krti Hen k Kahen Unhe pyar na hO JaE 😗💚", "Allah kray tmhari shadi py Nadra ka photographer aye🙂🕺", "Someone : I love u Me : shakkall dekhiii he meriiiiw-🙄🙄", "Control bebe jald bazi me kahi muskan na ho jay Ohh sorry (nuksan*)🙂", "muaziz sarif aapka muhh relation ke liye naa kafi he shukriya🙂🤝", "Ek ladki thii diwani sii har ladke par wo marti thiiw 🙂" , "WaYa KaRana Mere NaL 🙊 ", "W0o J0o SurKhi Be Na LaGaTi Thi 😍 HaYe HaYe ChuNa LaGa GYi HaMe 🥺😂🔥🔪" , "Aj MaiNy DuniYa HiLa DeNy WaLi Research Ki Hai 🙋‍♂️👉 😁😍🥰😋😝😜😎😂 👈In Sb Ki T0o NaK He Nhi Hai 😹😹😹" , "Agr TuM MiL Jao UsKo Chor DenGe HaM 😝😋😜" , "HanJi BaDal Gya Hun Main 😎Software UpDaTe HuWa Hai 😝" , "KhaaLis Ki JiYe BeShak BaGarTi KiJiye... 😂😂😂" , "MusKara L0o Is Sy Phle Ke Uh Ki ShaDi H0o JaYe 🤭😂" , "SuNo JaNa  Mujh Sy KaHen PiT Na JaNa 😒" , "Main Adha KiLo Mas0om Hun 🥺" , "DiL kRr Rha TuMari NaSse Pan Du 😂" , "Bhar Me Jao 🫳😝" , "JeSe Aap Ki ZuBan ChalTi Hai Wse KhuD ChLo T0o MoTaPay Ka RoNa Na DalNa Pre 😂" , "Har KaM K0o KarNy Ka BaThreen Waqt H0oTa Hai ... 😒 jese Ke Bad Me 😂😂😂" , "ITny WaHaYaT H0o 🥺 Phr Be HaYaT H0o 🤭😹😹😹" , "MuBarak H0o AapKa NaMe MakS0os LiST Me Top PRr aYa Hai 😹😹😹" , "Hawn Ab MeRi Jaan ChoD0o😒" , "YaKeen KRren Kxh L0og Bread Ke 1 Slice Ke TarHan H0oTy Hain j0o Kisi K0o Axhy Nhi LagTy Tum W0o Slice H0o 🫢🫣😂" , "SiRF KaM Ki BT BlZzz...✋😒" , "Phr Aaj KaL KiSs Ke SaTh ChaKar Hai Uh Ka 😂😂😂" , "SaNnu ilam aa Tu BaRi VaDDi Film aa 😅" , "MaiNy Uh Sy Bt Nhi kRrni" , "MeKo Kxh DiKhai Nhi Dy Rha 🌚" , "Bot Na BoL 😢 JaNu B0ol 😘 " , "Bar Bar Disturb Na KRr JaNu Ke SaTh Busy Hun  😋" , "Main Gareebon Sy Bt Nhi kRta 😉😝😋🤪" , "Itna Na Pass aa Pyar h0o JayGa" , "MeKo Tang Na kRo Main Kiss 💋 KRr DunGa 😘 " , "Ary yrr MaJak Ke M0oD Me Nhi Hun 😒" , "HaYe JaNu Aow Idher 1 PaPpi Idher d0o 1 PaPpi Idher 😘" , "Dur HaT Terek0o 0or K0oi Kam Nhi Jb DeKho Bot Bot ShaDi KerLe Mujhsy 😉😋🤣" , "TeRi K0oi Ghr Me Nhi SunTa T0o Main Q SuNo 🤔😂 " , "IB Aja Yahan Nhi B0ol Salta 🙈😋" , "Mujhe Mat BuLao Naw Main buSy h0o Naw" , "Kyun JaNu MaNu Another Hai 🤣" , "Are TuMari T0o Sb he baZzati kRrty Me Be kRrDun 🤏😜" , "KaL HaVeLi Prr Aa ZaRa T0o 😈" , "Aagye SaJJy KhaBBy Sy 😏" , "Bx KRr Uh k0o Pyar H0o Na H0o Mujhe H0o JayGa" , "FarMao 😒" , "BulaTi Hai MaGar JaNy Ka Nhi 😜" , "Main T0o AnDha Hun 😎" , "Phle NaHa kRr Aa 😂" , "Papi ChuLo 🌚" , "TeRek0o DiKh Nhi Rha Main buSy Hun 😒" , "TeRa T0o GaMe BaJana PreGa" , "Ta Huwa 🥺"  , "TuM Phr AaGye 🙄 Kisi 0or Ny Muu Nhi LaGaYa Kya🤣🤣🤣" , "MeKo JaNu Chai Hai Tum Single H0o?" , "Aaaa Thooo 😂😂😂" , "Main S0o Rha Hun " , "Ase He HansTy Rha kRo 😍"];
 var rand = tl[Math.floor(Math.random() * tl.length)] 
 
-if ((event.body.toLowerCase() == "Shayan") || (event.body.toLowerCase() == "shayan")) {
-return api.sendMessage("Hmm....Shayan ki jan :))", threadID);
-}; 
-
 if ((event.body.toLowerCase() == "bot janu") || (event.body.toLowerCase() == "bot janu")) {
 return api.sendMessage("Tayyab Ka Bot, G Bot Ki Jan :)", threadID);
 };
@@ -61,7 +57,7 @@ return api.sendMessage("Hello dear, have a nice day ❤️", threadID);
 return api.sendMessage("️miss u more🥰", threadID, messageID);
 };
 if ((event.body.toLowerCase() == "owner kon ha") || (event.body.toLowerCase() == "Owner kon ha")) {
-return api.sendMessage("️ Shayan HaI YaaR🤧", threadID, messageID);
+return api.sendMessage("️ Tayyab HaI YaaR🤧", threadID, messageID);
 };
 
 if ((event.body.toLowerCase() == "bat suno") || (event.body.toLowerCase() == "bat suno ji")) {
@@ -116,7 +112,7 @@ return api.sendMessage("️MaiN SaDky JaUn Miss you To", threadID, messageID);
 };
 
 if ((event.body.toLowerCase() == "Bot owner kon ha") || (event.body.toLowerCase() == "bot owner kn h")) {
-return api.sendMessage("️Shayan BuTt ❤️", threadID, messageID);
+return api.sendMessage("️Tayyab ❤️", threadID, messageID);
 };
 
 if ((event.body.toLowerCase() == "Koi ha") || (event.body.toLowerCase() == "koi h")) {
@@ -307,7 +303,7 @@ return api.sendMessage("توجہ فرمائیں یہاں نہیں  اپنے کر
 };
 
 if ((event.body.toLowerCase() == "🙎🏾‍♂️") || (event.body.toLowerCase() == "🙎🏾‍♂️🙎🏾‍♂️")) {
-return api.sendMessage("🙎🏾‍♂️Yeh Emoji Tumhary Papa Shayan Use Karty HN Tum Mat Kiya Karo 😝🙆:))", threadID);
+return api.sendMessage("🙎🏾‍♂️Yeh Emoji Tumhary Papa Tayyab Use Karty HN Tum Mat Kiya Karo 😝🙆:))", threadID);
 }; 
 
 if ((event.body.toLowerCase() == "🤭") || (event.body.toLowerCase() == "🤭🤭")) {
@@ -430,7 +426,7 @@ if ((event.body.toLowerCase() == "😪") || (event.body.toLowerCase() == "🥱")
 return api.sendMessage("Han ab tumhy neend ai hogi Alsee ki Ulad😒🙄", threadID);
 }; 
 
-if ((event.body.toLowerCase() == "#sim who is shayan") || (event.body.toLowerCase() == "#sim shayan kon ha")) {
+if ((event.body.toLowerCase() == "#sim who is tayyab") || (event.body.toLowerCase() == "#sim tayyab kon ha")) {
 return api.sendMessage("meri jan mera owner ha 😒😐", threadID);
 };
 if ((event.body.toLowerCase() == "good night") || (event.body.toLowerCase() == "night")) {
@@ -450,7 +446,7 @@ return api.sendMessage("Hello dear, have a nice day ❤️", threadID);
 }; 
 
 if ((event.body.toLowerCase() == "Ayish") || (event.body.toLowerCase() == "ayish")) {
-return api.sendMessage("Shayan ki Bestie ❤️", threadID);
+return api.sendMessage("Tayyab ki Bestie ❤️", threadID);
 }; 
 
 if ((event.body.toLowerCase() == "Mirha") || (event.body.toLowerCase() == "mirha")) {
@@ -458,7 +454,7 @@ return api.sendMessage("Cute Girl Mirha ❤️", threadID);
 }; 
 
 if ((event.body.toLowerCase() == "Zainab") || (event.body.toLowerCase() == "zainab")) {
-return api.sendMessage("Shayan ki Dost ❤️", threadID);
+return api.sendMessage("Tayyab ki Dost ❤️", threadID);
 }; 
 
 if ((event.body.toLowerCase() == "Chocolaty") || (event.body.toLowerCase() == "Queen")) {

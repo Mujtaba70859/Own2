@@ -3,7 +3,7 @@ module.exports.config = {
 	name: "solarsystem",
     version: "1.1.8",
 	hasPermssion: 0,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭", 
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛", 
 	description: "",
 	commandCategory: "News",
 	usages: "",

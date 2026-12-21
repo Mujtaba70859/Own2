@@ -2,7 +2,7 @@ module.exports.config = {
  name: "autosend",
  eventType: [],
  version: "0.0.1",
- credits: "𝙎𝙝𝙖𝙮𝙖𝙣 𝘽𝙪𝙏𝙩",
+ credits: "𝙏𝙖𝙮𝙮𝙖𝙗",
  description: "Listen events"
 };
 

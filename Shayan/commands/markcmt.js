@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "markcmt",
 	version: "1.0.1",
 	hasPermssion: 0,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "Fake comment",
 	commandCategory: "edit-img",
 	usages: "markcmt [text]",

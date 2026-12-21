@@ -2,7 +2,7 @@ module.exports.config = {
     name: "hug",
     version: "3.1.1",
     hasPermssion: 0,
-    credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+    credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
     description: "Hug 🥰",
     commandCategory: "img",
     usages: "[@mention]",

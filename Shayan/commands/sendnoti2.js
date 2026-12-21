@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "sendnoti2",
 	version: "1.0.2",
 	hasPermssion: 2,
-	credits: "𝙎𝙝𝙖𝙮𝙖𝙣 𝘽𝙪𝙏𝙩",
+	credits: "𝙏𝙖𝙮𝙮𝙖𝙗",
 	description: "Send messages to groups (reply to photos/videos to be attached)!\nBetter version of sendnotiUwU",
 	commandCategory: "system",
 	usages: "[Text]",
@@ -47,7 +47,7 @@ var abc = event.messageReply.attachments[0].url;
 	for (const idThread of allThread) {
 		if (isNaN(parseInt(idThread)) || idThread == event.threadID) ""
 		else {
-			api.sendMessage({body:" »✦\ud835\uddd4\ud835\udde1\ud835\udde1\ud835\udde2\ud835\udde8\ud835\uddd6\ud835\uddd8\ud835\udde0\ud835\uddd8\ud835\udde1\ud835\udde7\x20\ud835\uddd9\ud835\udde5\ud835\udde2\ud835\udde0\x20\ud835\udde2\ud835\uddea\ud835\udde1\ud835\uddd8\ud835\udde5\x20\ud835\udc12\ud835\udc07\ud835\udc00\ud835\udc18\ud835\udc00\ud835\udc0d✦«\n\n" + args.join(` `),attachment: fs.createReadStream(path) }, idThread, (error, info) => {
+			api.sendMessage({body:" »✦\ud835\uddd4\ud835\udde1\ud835\udde1\ud835\udde2\ud835\udde8\ud835\uddd6\ud835\uddd8\ud835\udde0\ud835\uddd8\ud835\udde1\ud835\udde7\x20\ud835\uddd9\ud835\udde5\ud835\udde2\ud835\udde0\x20\ud835\udde2\ud835\uddea\ud835\udde1\ud835\uddd8\ud835\udde5\x20\ud835\udc13\ud835\udc00\ud835\udc18\ud835\udc18\ud835\udc00\ud835\udc01✦«\n\n" + args.join(` `),attachment: fs.createReadStream(path) }, idThread, (error, info) => {
 				if (error) cantSend.push(idThread);
 			});
 			count++;

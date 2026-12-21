@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "block",
 	version: "1.0.0",
 	hasPermssion: 2,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "Block a person: the bot ignores them everywhere (no replies, no AI, no reactions). Kept after restarts.",
 	commandCategory: "admin",
 	usages: "@tag / reply / ID [reason] | del @tag / reply / ID | list",

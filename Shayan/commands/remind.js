@@ -2,7 +2,7 @@ module.exports.config = {
   name: "remind",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+  credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
   description: "Reminders: after some time, at a clock time, or every day",
   commandCategory: "Tools",
   usages: "<10m|2h|5pm|17:30|daily 5am> <text> | list | del <number>",

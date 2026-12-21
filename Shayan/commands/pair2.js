@@ -2,7 +2,7 @@ module.exports.config = {
   name: "pair2",
   version: "1.0.0", 
   hasPermssion: 0,
-  credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+  credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
   description: "Ghep doi ngau nhien",
   commandCategory: "random-img", 
   usages: "", 

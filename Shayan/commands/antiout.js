@@ -1,7 +1,7 @@
 module.exports.config = {
     name: "antiout",
     version: "2.0.0",
-    credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+    credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
     hasPermssion: 1,
     description: "Auto add back members who leave the group: on / off",
     usages: "on | off | (no word = show status)",

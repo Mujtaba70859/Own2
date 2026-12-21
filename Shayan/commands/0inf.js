@@ -2,7 +2,7 @@ module.exports.config = {
   name: "inf",
   version: "1.0.1", 
   hasPermssion: 0,
-  credits: "Shayan BuTt", //don't change the credits please
+  credits: "Tayyab", //don't change the credits please
   description: "Admin and Bot info.",
   commandCategory: "...",
   cooldowns: 1,
@@ -28,11 +28,11 @@ var callback = () => api.sendMessage({body:`⫸⫷ 🧡 𝐀𝐃𝐌𝐈𝐍 �
 
 Bot Name ⫸⫷ ${global.config.BOTNAME}
 
-Bot Admin ⫸⫷ Shayan BuTt
+Bot Admin ⫸⫷ Tayyab
 
 Bot Prefix ⫸⫷ ${global.config.PREFIX}
 
-Bot Owner ⫸⫷ Shayan BuTt
+Bot Owner ⫸⫷ Tayyab
 
 Today is ⫸⫷ ${juswa} 
 

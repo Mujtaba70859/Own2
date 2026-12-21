@@ -121,7 +121,7 @@ module.exports = function ({ api, models, Users, Threads, Currencies }) {
     if (NDH.includes(senderID.toString())) permssion = 2;
     if (ADMINBOT.includes(senderID.toString())) permssion = 3;
     else if (!ADMINBOT.includes(senderID) && !NDH.includes(senderID) && find) permssion = 1;
-    if (command.config.hasPermssion > permssion) return api.sendMessage(global.getText("handleCommand", "permssionNotEnough", command.config.name), event.threadID, event.messageID);
+    if (command.config.hasPermssion > permssion) return api.sendMessage(global.getText("handleCommand", command.config.hasPermssion == 1 ? "permssionGroupAdmin" : "permssionNotEnough", command.config.name), event.threadID, event.messageID);
      
        if (!client.cooldowns.has(command.config.name)) client.cooldowns.set(command.config.name, new Map());
         const timestamps = client.cooldowns.get(command.config.name);;

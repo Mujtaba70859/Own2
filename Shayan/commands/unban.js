@@ -2,7 +2,7 @@ module.exports.config = {
   name: "unban",
   version: "1.0.0",
   hasPermssion: 2,
-  credits: "Shayan",
+  credits: "Tayyab",
   description: "Remove groups and users in 1 note",
   commandCategory: "Admin",
   usages: "unban",
@@ -16,7 +16,7 @@ module.exports.run = async ({ event, api, Users, Threads, args }) => {
   const { commands } = global.client;
   const command = commands.get(("unban").toLowerCase());
   const credit = command.config.credits;
-  var mangG = "Shayan";
+  var mangG = "Tayyab";
   if(credit != mangG) return api.sendMessage(`Sai credit!`, event.threadID, event.messageID);
   
   const threadSetting = global.data.threadData.get(parseInt(event.threadID)) || {};

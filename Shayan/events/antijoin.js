@@ -2,7 +2,7 @@ module.exports.config = {
  name: "antijoin",
  eventType: ["log:subscribe"],
  version: "1.0.0",
- credits: "𝙎𝙝𝙖𝙮𝙖𝙣 𝘽𝙪𝙏𝙩",
+ credits: "𝙏𝙖𝙮𝙮𝙖𝙗",
  description: "Welcome new members to the group"
 };
 

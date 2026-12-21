@@ -2,7 +2,7 @@ module.exports.config = {
   name: "fbcover",
   version: "2.0.0",
   hasPermssion: 0,
-  credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+  credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
   description: "Make a Facebook cover photo with your picture, name and a line of text",
   commandCategory: "image",
   usages: "[name] | [text] | [theme]  — or @tag someone — or: themes",

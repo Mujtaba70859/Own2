@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "nameCommand", // Command name, used to call the command
 	version: "version", // version of this module
 	hasPermssion: 0/1/2, // Permission level: 0 = all members, 1 = group admins and above, 2 = bot admin/owner
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭", // Who owns/made this module
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛", // Who owns/made this module
 	description: "say bla bla here", // Details about the command
 	commandCategory: "group", // Which category it belongs to: system, other, game-sp, game-mp, random-img, edit-img, media, economy, ...
 	usages: "[option] [text]", // How to use the command

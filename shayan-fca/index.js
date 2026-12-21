@@ -27,7 +27,7 @@ global.Fca = new Object({
             "PreKey": "",
             "AutoUpdate": true,
             "MainColor": "#9900FF",
-            "MainName": "[ FCA-SHAYAN ]",
+            "MainName": "[ FCA-TAYYAB ]",
             "Uptime": false,
             "Config": "default",
             "DevMode": false,

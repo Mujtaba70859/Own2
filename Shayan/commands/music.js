@@ -39,7 +39,7 @@ module.exports = {
     name: "music",
     version: "1.1.0",
     hasPermssion: 0,
-    credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+    credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
     description: "Download a song from YouTube (SoundCloud is the backup when YouTube fails)",
     commandCategory: "Media",
     usages: "[songName] [type]",

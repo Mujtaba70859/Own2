@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "tiki",
 	version: "1.0.1",
 	hasPermssion: 0,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "Write words on the board \_(ツ)_/¯",
 	commandCategory: "Tools",
 	usages: "tiki [text]",

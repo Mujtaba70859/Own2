@@ -2,7 +2,7 @@ module.exports.config = {
     name: "fbautodownload",
     version: "2.0.0",
     hasPermssion: 0,
-    credits: "Shayan BuTt",
+    credits: "Tayyab",
     description: "Send a Facebook video link in the chat and the bot sends the video",
     commandCategory: "utility",
     usages: "(automatic: just send a Facebook video/reel link)",

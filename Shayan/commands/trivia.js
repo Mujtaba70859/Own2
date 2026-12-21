@@ -2,7 +2,7 @@ module.exports.config = {
   name: "trivia",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+  credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
   description: "Quiz game with points and a group leaderboard",
   commandCategory: "Game",
   usages: "| top | me   (reply to the question with A, B, C or D)",

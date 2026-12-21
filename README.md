@@ -1,6 +1,6 @@
-# Shayan Bot v2
+# Tayyab Bot v2
 
-Welcome to **Shayan Bot v2**! This is a powerful and customizable bot built for automating various tasks on Facebook Messenger.
+Welcome to **Tayyab Bot v2**! This is a powerful and customizable bot built for automating various tasks on Facebook Messenger.
 
 ## Table of Contents
 
@@ -73,7 +73,7 @@ You may use and change this bot, but **not** for:
 add its bot account ID or its repo name there, and that copy stops itself. It only stops the program; it can't
 read or change anything in your repo (no code, cookies or keys). Code: [`utils/killswitch.js`](utils/killswitch.js).
 
-Owner: Shayan BuTt — https://www.facebook.com/profile.php?id=61575300662779
+Owner: Tayyab — https://www.facebook.com/profile.php?id=61575300662779
 
 ## License
 

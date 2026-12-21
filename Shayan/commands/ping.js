@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "ping",
 	version: "1.0.5",
 	hasPermssion: 0,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "Tag all members",
 	commandCategory: "system",
 	usages: "[Text]",

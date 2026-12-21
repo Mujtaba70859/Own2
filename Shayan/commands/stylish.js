@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "stylish",
 	version: "1.1.0",
 	hasPermssion: 0,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
 	description: "Kisi bhi naam ke stylish versions (FB name + bio)",
 	commandCategory: "other",
 	usages: "stylish <naam>",
@@ -107,7 +107,7 @@ const styles = [
 module.exports.run = ({ api, event, args }) => {
 	const { threadID, messageID } = event;
 	const name = args.join(" ").trim();
-	if (!name) return api.sendMessage("✨ Please write a name with the command.\nExample: " + (global.config.PREFIX || "#") + "stylish Shayan", threadID, messageID);
+	if (!name) return api.sendMessage("✨ Please write a name with the command.\nExample: " + (global.config.PREFIX || "#") + "stylish Tayyab", threadID, messageID);
 	if (name.length > 40) return api.sendMessage("⚠️ Name is too long, please keep it under 40 letters.", threadID, messageID);
 	const fbList = fbStyles.map((s, i) => `${i + 1}. ${s(name)}`).join("\n");
 	const list = styles.map((s, i) => `${i + 1 + fbStyles.length}. ${s(name)}`).join("\n");

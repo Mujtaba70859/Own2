@@ -2,7 +2,7 @@ module.exports.config = {
     name: "setjoin",
     version: "1.0.4",
     hasPermssion: 1,
-    credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+    credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
     description: "Edit text/animated images when new members join",
     commandCategory: "config",
     usages: "[gif/text] [Text or url to download gif image]",

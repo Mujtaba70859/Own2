@@ -2,7 +2,7 @@ module.exports.config = {
 	name: "uptime2",
 	version: "1.0.0",
 	hasPermssion: 1,
-	credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+	credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
   hide: true,
 	description: "Random images by api - uptime",
 	commandCategory: "administrators",
@@ -131,16 +131,16 @@ registerFont(__dirname + `/tad/CaviarDreams.ttf`, {
     });
     ctx.textAlign = "start";
     ctx.font = "55px time";
-    ctx.fillText("𝙎𝙝𝙖𝙮𝙖𝙣", 930, 540)
-    ctx.fillText("𝙎𝙝𝙖𝙮𝙖𝙣", 930, 610)
-    ctx.fillText("𝙎𝙝𝙖𝙮𝙖𝙣", 930, 690)
+    ctx.fillText("𝙏𝙖𝙮𝙮𝙖𝙗", 930, 540)
+    ctx.fillText("𝙏𝙖𝙮𝙮𝙖𝙗", 930, 610)
+    ctx.fillText("𝙏𝙖𝙮𝙮𝙖𝙗", 930, 690)
     ctx.restore();
     ctx.save();
     ctx.beginPath();
     const imageBuffer = canvas.toBuffer();
    fs.writeFileSync(pathImg, imageBuffer);
   return api.sendMessage({
-    body: `======= Server Information =======\n\nChip: ${chips}.\nProcessing Speed: ${speed}MHz.\n\nTotal Memory: ${byte2mb(os.totalmem())}.\nUsed: ${byte2mb(os.freemem())} (${(os.freemem() * 100 / os.totalmem()).toFixed()}%).\n\nBot is running up ${hours} hours ${minutes} minute ${seconds} seconds.\n\n❯ Total users: ${global.data.allUserID.length}\n❯ Total Group: ${global.data.allThreadID.length}\n❯ CPU in use: ${pidusage.cpu.toFixed(1)}%\n❯ Ram in use: ${byte2mb(pidusage.memory)}\n❯ Ping: ${Date.now() - timeStart}ms\n❯ Character ID: ${id}\n❯ Owner:𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭\n❯ Admin Faceboook ID:\nhttps://www.facebook.com/profile.php?id=61575300662779`,
+    body: `======= Server Information =======\n\nChip: ${chips}.\nProcessing Speed: ${speed}MHz.\n\nTotal Memory: ${byte2mb(os.totalmem())}.\nUsed: ${byte2mb(os.freemem())} (${(os.freemem() * 100 / os.totalmem()).toFixed()}%).\n\nBot is running up ${hours} hours ${minutes} minute ${seconds} seconds.\n\n❯ Total users: ${global.data.allUserID.length}\n❯ Total Group: ${global.data.allThreadID.length}\n❯ CPU in use: ${pidusage.cpu.toFixed(1)}%\n❯ Ram in use: ${byte2mb(pidusage.memory)}\n❯ Ping: ${Date.now() - timeStart}ms\n❯ Character ID: ${id}\n❯ Owner:𝐓𝐚𝐲𝐲𝐚𝐛\n❯ Admin Faceboook ID:\nhttps://www.facebook.com/profile.php?id=61575300662779`,
     attachment: fs.createReadStream(pathImg)
   },
     event.threadID,

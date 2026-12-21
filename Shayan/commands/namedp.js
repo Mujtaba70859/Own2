@@ -2,7 +2,7 @@ module.exports.config = {
   name: "namedp",
   version: "1.0.0",
   hasPermssion: 0,
-  credits: "𝐒𝐡𝐚𝐲𝐚𝐧 𝐁𝐮𝐓𝐭",
+  credits: "𝐓𝐚𝐲𝐲𝐚𝐛",
   description: "Make a stylish profile picture (DP) with your name: neon, gold, fire, love, dark, rainbow, islamic",
   commandCategory: "image",
   usages: "[name] | [style] | [small line] | photo | plain  — or: styles",
@@ -254,7 +254,7 @@ module.exports.run = async function ({ api, event, args, Users }) {
   const p = global.config.PREFIX;
   const input = (args || []).join(" ").trim();
   if (/^(styles?|themes?|list|help|kinds?)$/i.test(input))
-    return api.sendMessage(`🎨 Kinds of DP:\n• boy, girl, couple, sad, love\n• ${NAMES.filter(n => n != "love").join(", ")}\n\nExamples:\n${p}namedp boy | Shayan\n${p}namedp girl | Ayesha\n${p}namedp sad\n${p}namedp love\n${p}namedp couple Ali and Uzma\n${p}namedp Ali | gold | Attitude King\n${p}namedp Hansal | love | photo   (adds your picture)\n${p}namedp Ali | dark | plain   (no background photo)`, threadID, messageID);
+    return api.sendMessage(`🎨 Kinds of DP:\n• boy, girl, couple, sad, love\n• ${NAMES.filter(n => n != "love").join(", ")}\n\nExamples:\n${p}namedp boy | Tayyab\n${p}namedp girl | Ayesha\n${p}namedp sad\n${p}namedp love\n${p}namedp couple Ali and Uzma\n${p}namedp Ali | gold | Attitude King\n${p}namedp Hansal | love | photo   (adds your picture)\n${p}namedp Ali | dark | plain   (no background photo)`, threadID, messageID);
 
   const mentionIDs = Object.keys(event.mentions || {});
   const uid = mentionIDs[0] || (event.type == "message_reply" && event.messageReply ? event.messageReply.senderID : senderID);
@@ -269,7 +269,7 @@ module.exports.run = async function ({ api, event, args, Users }) {
   const lower = parts.map(x => x.toLowerCase());
   const withPhoto = lower.some(x => PHOTO.includes(x));
   const plainDesign = lower.some(x => PLAIN.includes(x));
-  let look = null;   // a style word next to the kind changes only the look, e.g. "boy | Shayan | neon"
+  let look = null;   // a style word next to the kind changes only the look, e.g. "boy | Tayyab | neon"
   for (const x of lower) { const k = kindOf(x); if (!k) continue; if (!kind) kind = k; else if (NAMES.includes(k) && k != kind) look = k; }
   parts = parts.filter(x => x && !kindOf(x) && !PHOTO.includes(x.toLowerCase()) && !PLAIN.includes(x.toLowerCase()));
   if (!kind) kind = NAMES[Math.floor(Math.random() * NAMES.length)];
@@ -292,7 +292,7 @@ module.exports.run = async function ({ api, event, args, Users }) {
     sub = plain(parts.slice(2).join(" | ")).slice(0, 60);
   } else {
     name = nice(plain(parts[0])) || await myName(uid);
-    if (!name) return api.sendMessage(`Write a name, e.g. ${p}namedp boy | Shayan\nAll kinds: ${p}namedp styles`, threadID, messageID);
+    if (!name) return api.sendMessage(`Write a name, e.g. ${p}namedp boy | Tayyab\nAll kinds: ${p}namedp styles`, threadID, messageID);
     name = name.slice(0, 40);
     sub = plain(parts.slice(1).join(" | ")).slice(0, 60);
   }
