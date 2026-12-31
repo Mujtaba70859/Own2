@@ -5,8 +5,8 @@
 		"domain": "facebook.com",
 		"path": "/login/device-based/",
 		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.500Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
+		"creation": "2026-12-31T18:39:43.438Z",
+		"lastAccessed": "2026-12-31T18:39:43.438Z"
 	},
 	{
 		"key": "sb",
@@ -14,8 +14,8 @@
 		"domain": "facebook.com",
 		"path": "/",
 		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.501Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
+		"creation": "2026-12-31T18:39:43.438Z",
+		"lastAccessed": "2026-12-31T18:39:43.438Z"
 	},
 	{
 		"key": "ps_l",
@@ -23,8 +23,8 @@
 		"domain": "facebook.com",
 		"path": "/",
 		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.501Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
+		"creation": "2026-12-31T18:39:43.438Z",
+		"lastAccessed": "2026-12-31T18:39:43.438Z"
 	},
 	{
 		"key": "ps_n",
@@ -32,8 +32,8 @@
 		"domain": "facebook.com",
 		"path": "/",
 		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.501Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
+		"creation": "2026-12-31T18:39:43.438Z",
+		"lastAccessed": "2026-12-31T18:39:43.438Z"
 	},
 	{
 		"key": "datr",
@@ -41,8 +41,8 @@
 		"domain": "facebook.com",
 		"path": "/",
 		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.501Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
+		"creation": "2026-12-31T18:39:43.438Z",
+		"lastAccessed": "2026-12-31T18:39:43.438Z"
 	},
 	{
 		"key": "vpd",
@@ -50,8 +50,8 @@
 		"domain": "facebook.com",
 		"path": "/",
 		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.501Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
+		"creation": "2026-12-31T18:39:43.438Z",
+		"lastAccessed": "2026-12-31T18:39:43.438Z"
 	},
 	{
 		"key": "pas",
@@ -59,8 +59,8 @@
 		"domain": "facebook.com",
 		"path": "/",
 		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.501Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
+		"creation": "2026-12-31T18:39:43.438Z",
+		"lastAccessed": "2026-12-31T18:39:43.438Z"
 	},
 	{
 		"key": "locale",
@@ -68,26 +68,8 @@
 		"domain": "facebook.com",
 		"path": "/",
 		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.501Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
-	},
-	{
-		"key": "m_pixel_ratio",
-		"value": "3",
-		"domain": "facebook.com",
-		"path": "/",
-		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.501Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
-	},
-	{
-		"key": "wd",
-		"value": "360x800",
-		"domain": "facebook.com",
-		"path": "/",
-		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.501Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
+		"creation": "2026-12-31T18:39:43.438Z",
+		"lastAccessed": "2026-12-31T18:39:43.438Z"
 	},
 	{
 		"key": "c_user",
@@ -95,8 +77,8 @@
 		"domain": "facebook.com",
 		"path": "/",
 		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.501Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
+		"creation": "2026-12-31T18:39:43.438Z",
+		"lastAccessed": "2026-12-31T18:39:43.438Z"
 	},
 	{
 		"key": "xs",
@@ -104,34 +86,34 @@
 		"domain": "facebook.com",
 		"path": "/",
 		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.501Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
+		"creation": "2026-12-31T18:39:43.438Z",
+		"lastAccessed": "2026-12-31T18:39:43.438Z"
 	},
 	{
 		"key": "fr",
-		"value": "1jdHTkqEooDAWkS5q.AWfRZ6U8iKr33Nha02UE8FyVivnXlodSRqSjZqElSLAiIL-OMks.BrFxOC..AAA.0.0.BrNhLu.AWe6cdN7aQ8x793laoxPFzk39IA",
+		"value": "1jdHTkqEooDAWkS5q.AWc4166MvxAVHWWZ-c7KLo6vN-qwVauhkgQb753bZenKpQ3ZATo.BrFxOC..AAA.0.0.BrNqDT.AWff6bgQZwzcUrCZI_HxW2Rq2CQ",
 		"domain": "facebook.com",
 		"path": "/",
 		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.501Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
+		"creation": "2026-12-31T18:39:43.438Z",
+		"lastAccessed": "2026-12-31T18:39:43.438Z"
 	},
 	{
 		"key": "fbl_st",
-		"value": "100634136%3BT%3A29978431",
+		"value": "101726811%3BT%3A29979037",
 		"domain": "facebook.com",
 		"path": "/",
 		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.501Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
+		"creation": "2026-12-31T18:39:43.438Z",
+		"lastAccessed": "2026-12-31T18:39:43.438Z"
 	},
 	{
 		"key": "wl_cbv",
-		"value": "v2%3Bclient_version%3A3412%3Btimestamp%3A1798705902",
+		"value": "v2%3Bclient_version%3A3412%3Btimestamp%3A1798742227",
 		"domain": "facebook.com",
 		"path": "/",
 		"hostOnly": false,
-		"creation": "2026-12-31T08:32:39.501Z",
-		"lastAccessed": "2026-12-31T08:32:39.501Z"
+		"creation": "2026-12-31T18:39:43.438Z",
+		"lastAccessed": "2026-12-31T18:39:43.438Z"
 	}
 ]
